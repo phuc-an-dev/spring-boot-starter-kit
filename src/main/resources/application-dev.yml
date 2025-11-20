@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/authentication_service
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: 1234
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  mail:
+    host: smtp.gmail.com
+    port: 465
+    username: anphucphamtrinh@gmail.com
+    password: kqyrnunodgqjyicf
+    protocol: smtps
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+  flyway:
+    locations: classpath:/db/migration, classpath:/dev/db/migration
+    baseline-on-migrate: true
+    enabled: true
+app:
+  jwtSecretKey: 417a2a7cb50eaa1afb908bb4fb6d9e7788e3561123a27470569217f65ba22a2c
+  accessTokenExpiresIn: 43200 # 12 hours
+  refreshTokenExpiresIn: 2592000 # 30 days
+  cookieExpiresIn: 43200 # 0.5 days
+  cookieDomain: localhost
+  allowedOrigins:
+    - http://localhost:3001
+  clientUrl: http://localhost:3001
+  adminEmail: ngocducitdev@gmail.com
