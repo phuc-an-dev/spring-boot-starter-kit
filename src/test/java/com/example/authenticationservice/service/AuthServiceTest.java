@@ -1,0 +1,193 @@
+package com.example.authenticationservice.service;
+
+import com.example.authenticationservice.constant.ApplicationResponseCode;
+import com.example.authenticationservice.dto.request.LoginRequest;
+import com.example.authenticationservice.dto.request.UserRequest;
+import com.example.authenticationservice.dto.response.LoginResponse;
+import com.example.authenticationservice.dto.response.UserResponse;
+import com.example.authenticationservice.entity.User;
+import com.example.authenticationservice.exception.ApplicationException;
+import com.example.authenticationservice.exception.EntityNotFoundException;
+import com.example.authenticationservice.mapper.UserMapper;
+import com.example.authenticationservice.repository.UserRepository;
+import com.example.authenticationservice.testdata.constant.TestConstants;
+import com.example.authenticationservice.testdata.entity.UserTestBuilder;
+import com.example.authenticationservice.testdata.request.LoginRequestTestBuilder;
+import com.example.authenticationservice.testdata.request.UserRequestTestBuilder;
+import com.example.authenticationservice.testdata.response.UserResponseTestBuilder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.BDDMockito.*;
+
+@ExtendWith(MockitoExtension.class)
+@DisplayName("AuthService Tests")
+public class AuthServiceTest {
+    @Mock
+    private UserRepository userRepository;
+    @Mock
+    private UserMapper userMapper;
+    @Mock
+    private PasswordEncoder passwordEncoder;
+    @Mock
+    private UserVerificationService userVerificationService;
+    @Mock
+    private TokenService tokenService;
+    @Mock
+    private CookieService cookieService;
+    @InjectMocks
+    private AuthService authService;
+
+    @Nested
+    @DisplayName("Register Method")
+    class RegisterTests {
+        UserRequest request;
+        User mappedUser;
+        User savedUser;
+
+        @BeforeEach
+        void setUp() {
+            request = UserRequestTestBuilder.aValidUserRequest().build();
+            mappedUser = UserTestBuilder.aUser().build();
+            savedUser = UserTestBuilder.aUser().withId().withUserRole().withEncodedPassword().build();
+            given(userMapper.toUser(request)).willReturn(mappedUser);
+        }
+
+        @Test
+        @DisplayName("Shơuld register successfully when valid request")
+        void givenValidUserRequest_whenRegister_thenReturnUserResponse() {
+            // Given
+            UserResponse expectedResponse = UserResponseTestBuilder.aUserResponse().build();
+            given(passwordEncoder.encode(request.getPassword())).willReturn(savedUser.getPassword());
+            given(userRepository.save(any(User.class))).willReturn(savedUser);
+            given(userMapper.toUserResponse(savedUser)).willReturn(expectedResponse);
+            // When
+            UserResponse actualResponse = authService.register(request);
+            // Then
+            assertThat(actualResponse).isEqualTo(expectedResponse);
+            then(userMapper).should().toUser(request);
+            then(passwordEncoder).should().encode(request.getPassword());
+            then(userRepository).should().save(argThat(user -> {
+                assertThat(user.getRole()).isEqualTo(savedUser.getRole());
+                assertThat(user.getIsVerified()).isEqualTo(savedUser.getIsVerified());
+                assertThat(user.getPassword()).isEqualTo(savedUser.getPassword());
+                return true;
+            }));
+            then(userVerificationService).should().sendVerifiedCode(savedUser.getEmail());
+            then(userMapper).should().toUserResponse(savedUser);
+        }
+
+        @Test
+        @DisplayName("Should throw ApplicationValidationException when register with email already exists")
+        void givenExistingEmail_whenRegister_thenThrowApplicationValidationException() {
+            // Given
+            given(passwordEncoder.encode(request.getPassword())).willReturn(savedUser.getPassword());
+            given(userRepository.save(any(User.class))).willThrow(new DataIntegrityViolationException(anyString()));
+            // When - Then
+            assertThatThrownBy(() -> authService.register(request))
+                    .isInstanceOf(ApplicationException.class)
+                    .hasMessage(TestConstants.EMAIL_ALREADY_EXISTS_MSG)
+                    .extracting("code")
+                    .isEqualTo(ApplicationResponseCode.VALIDATION_ERROR);
+            then(userVerificationService).shouldHaveNoInteractions();
+            then(userMapper).should(never()).toUserResponse(any());
+        }
+    }
+
+    @Nested
+    @DisplayName("Login Tests")
+    class LoginTests {
+        LoginRequest request;
+
+        @BeforeEach
+        void setUp() {
+            request = LoginRequestTestBuilder.aValidLoginRequest().build();
+        }
+
+        @Test
+        @DisplayName("Should login successfully when valid login request")
+        void givenValidLoginRequest_whenLogin_thenReturnLoginResponse() {
+            // Given
+            User user = UserTestBuilder.aUser().verified().build();
+            given(userRepository.findByEmail(request.getEmail())).willReturn(Optional.of(user));
+            given(passwordEncoder.matches(request.getPassword(), user.getPassword())).willReturn(true);
+            given(tokenService.generateAccessToken(user)).willReturn(TestConstants.ACCESS_TOKEN);
+            given(tokenService.generateRefreshToken(user)).willReturn(TestConstants.REFRESH_TOKEN);
+            // When
+            LoginResponse response = authService.login(request);
+            // Then
+            assertThat(response).isNotNull();
+            assertThat(response.isAuthenticated()).isTrue();
+            assertThat(response.getToken()).isEqualTo(TestConstants.ACCESS_TOKEN);
+            then(userRepository).should().findByEmail(request.getEmail());
+            then(passwordEncoder).should().matches(request.getPassword(), user.getPassword());
+            then(tokenService).should().generateAccessToken(user);
+            then(tokenService).should().generateRefreshToken(user);
+            then(cookieService).should().addAuthenticationCookie(TestConstants.ACCESS_TOKEN, TestConstants.REFRESH_TOKEN);
+        }
+
+        @Test
+        @DisplayName("Should throw EntityNotFoundException when login with non existent email")
+        void givenNonExistentEmail_whenLogin_thenThrowEntityNotFoundException() {
+            // Given
+            given(userRepository.findByEmail(request.getEmail())).willReturn(Optional.empty());
+            // When - Then
+            assertThatThrownBy(() -> authService.login(request))
+                    .isInstanceOf(EntityNotFoundException.class)
+                    .hasMessage("User not found with email: " + request.getEmail())
+                    .extracting("code")
+                    .isEqualTo(ApplicationResponseCode.ENTITY_NOT_FOUND);
+            then(passwordEncoder).should(never()).matches(anyString(), anyString());
+        }
+
+        @Test
+        @DisplayName("Should throw ApplicationException when login with unverified email")
+        void givenUnverifiedUser_whenLogin_thenThrowApplicationException() {
+            // Given
+            User user = UserTestBuilder.aUser().build();
+            given(userRepository.findByEmail(request.getEmail())).willReturn(Optional.of(user));
+            // When - Then
+            assertThatThrownBy(() -> authService.login(request))
+                    .isInstanceOf(ApplicationException.class)
+                    .hasMessage("Account is not verified")
+                    .extracting("code")
+                    .isEqualTo(ApplicationResponseCode.AUTHENTICATION_ACCOUNT_NOT_VERIFIED);
+            then(userVerificationService).should().sendVerifiedCode(user.getEmail());
+            then(passwordEncoder).should(never()).matches(anyString(), anyString());
+        }
+
+        @Test
+        @DisplayName("Should throw ApplicationException when login witch incorrect password")
+        void givenIncorrectPassword_whenLogin_thenThrowApplicationException() {
+            // Given
+            User user = UserTestBuilder.aUser().verified().build();
+            given(userRepository.findByEmail(request.getEmail())).willReturn(Optional.of(user));
+            given(passwordEncoder.matches(request.getPassword(), user.getPassword())).willReturn(false);
+            // When - Then
+            assertThatThrownBy(() -> authService.login(request))
+                    .isInstanceOf(ApplicationException.class)
+                    .hasMessage("Password incorrect")
+                    .extracting("code")
+                    .isEqualTo(ApplicationResponseCode.AUTHENTICATION_PASSWORD_NOT_MATCHED);
+            then(userVerificationService).should(never()).sendVerifiedCode(user.getEmail());
+            then(passwordEncoder).should().matches(request.getPassword(), user.getPassword());
+            then(tokenService).should(never()).generateAccessToken(user);
+            then(tokenService).should(never()).generateRefreshToken(user);
+            then(cookieService).should(never()).addAuthenticationCookie(anyString(), anyString());
+        }
+    }
+}

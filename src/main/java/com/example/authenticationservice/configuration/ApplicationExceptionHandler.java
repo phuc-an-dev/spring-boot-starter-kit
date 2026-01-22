@@ -4,6 +4,7 @@ import com.example.authenticationservice.constant.ApplicationResponseCode;
 import com.example.authenticationservice.dto.response.ErrorApiResponse;
 import com.example.authenticationservice.exception.ApplicationException;
 import com.example.authenticationservice.exception.ApplicationValidationException;
+import com.example.authenticationservice.exception.AuthenticationException;
 import com.example.authenticationservice.exception.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -61,6 +62,13 @@ public class ApplicationExceptionHandler {
 
     @ExceptionHandler(ApplicationValidationException.class)
     public ResponseEntity<?> handleApplicationValidationException(ApplicationValidationException ex) {
+        log.error(ex.getMessage());
+        ErrorApiResponse<?> errorApiResponse = new ErrorApiResponse<>(ex);
+        return ResponseEntity.badRequest().body(errorApiResponse);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<?> handleAuthenticationException(ApplicationValidationException ex) {
         log.error(ex.getMessage());
         ErrorApiResponse<?> errorApiResponse = new ErrorApiResponse<>(ex);
         return ResponseEntity.badRequest().body(errorApiResponse);

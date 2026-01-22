@@ -101,6 +101,23 @@
 			<artifactId>flyway-mysql</artifactId>
 			<version>11.13.2</version>
 		</dependency>
+		<!-- https://mvnrepository.com/artifact/com.google.api-client/google-api-client -->
+		<dependency>
+			<groupId>com.google.api-client</groupId>
+			<artifactId>google-api-client</artifactId>
+			<version>2.7.2</version>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/com.google.oauth-client/google-oauth-client-jetty -->
+		<dependency>
+			<groupId>com.google.oauth-client</groupId>
+			<artifactId>google-oauth-client-jetty</artifactId>
+			<version>1.39.0</version>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -144,6 +161,39 @@
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
 						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.12</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>report</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<excludes>
+						<exclude>com/example/authenticationservice/configuration/**</exclude>
+						<exclude>com/example/authenticationservice/contant/**</exclude>
+						<exclude>com/example/authenticationservice/dto/**</exclude>
+						<exclude>com/example/authenticationservice/entity/**</exclude>
+						<exclude>com/example/authenticationservice/enums/**</exclude>
+						<exclude>com/example/authenticationservice/exception/**</exclude>
+						<exclude>com/example/authenticationservice/mapper/**</exclude>
+						<exclude>com/example/authenticationservice/properties/**</exclude>
+						<exclude>com/example/authenticationservice/seeder/**</exclude>
+						<exclude>com/example/authenticationservice/utils/**</exclude>
 					</excludes>
 				</configuration>
 			</plugin>

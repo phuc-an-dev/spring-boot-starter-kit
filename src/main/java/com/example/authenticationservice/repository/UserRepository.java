@@ -21,4 +21,6 @@ public interface UserRepository extends JpaRepository<User, String> {
 
     @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
     Optional<User> findByEmail(String username);
+
+    Boolean existsByEmail(String email);
 }

@@ -1,5 +1,7 @@
 package com.example.authenticationservice.dto.response;
 
+import com.example.authenticationservice.enums.Permission;
+import com.example.authenticationservice.enums.Role;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -14,5 +16,6 @@ import java.util.Set;
 public class UserResponse {
     String id;
     String email;
-    Set<RoleResponse> roles;
+    Role role;
+    Set<Permission> permissionSet;
 }

@@ -1,8 +1,6 @@
 package com.example.authenticationservice.service;
 
 import com.example.authenticationservice.constant.ApplicationResponseCode;
-import com.example.authenticationservice.entity.Permission;
-import com.example.authenticationservice.entity.Role;
 import com.example.authenticationservice.entity.User;
 import com.example.authenticationservice.exception.ApplicationException;
 import com.example.authenticationservice.properties.AppProperties;
@@ -19,7 +17,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
 import java.text.ParseException;
 import java.time.Instant;
@@ -64,18 +61,12 @@ public class TokenService {
 
     public String buildScope(User user) {
         StringJoiner stringJoiner = new StringJoiner(" ");
-        if (CollectionUtils.isEmpty(user.getRoles())) {
+        if (user.getRole() == null) {
             return "";
         }
-        for (Role role : user.getRoles()) {
-            stringJoiner.add(role.getName());
-            if (CollectionUtils.isEmpty(role.getPermissions())) {
-                continue;
-            }
-            for (Permission permission : role.getPermissions()) {
-                stringJoiner.add(permission.getName());
-            }
-        }
+        stringJoiner.add("ROLE_" + user.getRole());
+        user.getRole().getPermissions().forEach(permission -> stringJoiner.add(permission.getPermission()));
+        log.info(stringJoiner.toString());
         return stringJoiner.toString();
     }
 
@@ -100,5 +91,4 @@ public class TokenService {
             return false;
         }
     }
-
 }

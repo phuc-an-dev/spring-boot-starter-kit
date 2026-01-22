@@ -1,12 +1,14 @@
 package com.example.authenticationservice.controller;
 
 import com.example.authenticationservice.dto.request.ConfirmVerifiedCodeRequest;
+import com.example.authenticationservice.dto.request.LoginByGoogleIdTokenRequest;
 import com.example.authenticationservice.dto.request.LoginRequest;
 import com.example.authenticationservice.dto.request.UserRequest;
 import com.example.authenticationservice.dto.response.LoginResponse;
 import com.example.authenticationservice.dto.response.SuccessApiResponse;
 import com.example.authenticationservice.dto.response.UserResponse;
 import com.example.authenticationservice.service.AuthService;
+import com.example.authenticationservice.service.GoogleAuthService;
 import com.example.authenticationservice.service.UserVerificationService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -23,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     AuthService authService;
     UserVerificationService userVerificationService;
+    GoogleAuthService googleAuthService;
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody @Valid LoginRequest authRequest) {
@@ -34,6 +37,12 @@ public class AuthController {
     public ResponseEntity<?> register(@RequestBody @Valid UserRequest userRequest) {
         UserResponse userResponse = authService.register(userRequest);
         return ResponseEntity.ok(new SuccessApiResponse<>(userResponse));
+    }
+
+    @PostMapping("/google")
+    public ResponseEntity<?> loginByGoogleIdToken(@Valid @RequestBody LoginByGoogleIdTokenRequest loginByGoogleIdTokenRequest) {
+        LoginResponse authResponse = googleAuthService.loginByGoogleIdToken(loginByGoogleIdTokenRequest);
+        return ResponseEntity.ok(new SuccessApiResponse<>(authResponse));
     }
 
     @PostMapping("/verify-email")

@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CookieService {
-    public static final String USER_ID = "user_id";
     public static final String ACCESS_TOKEN = "access_token";
     public static final String REFRESH_TOKEN = "refresh_token";
 
@@ -55,16 +54,14 @@ public class CookieService {
         }
     }
 
-    public void addAuthenticationCookie(String userId, String accessToken, String refreshToken) {
+    public void addAuthenticationCookie(String accessToken, String refreshToken) {
         int accessTokenExpiresIn = appProperties.getAccessTokenExpiresIn();
         int refreshTokenExpiresIn = appProperties.getRefreshTokenExpiresIn();
-        addCookie(USER_ID, userId, refreshTokenExpiresIn);
         addCookie(ACCESS_TOKEN, accessToken, accessTokenExpiresIn);
         addCookie(REFRESH_TOKEN, refreshToken, refreshTokenExpiresIn);
     }
 
     public void removeAuthenticationCookie() {
-        removeCookie(USER_ID);
         removeCookie(ACCESS_TOKEN);
         removeCookie(REFRESH_TOKEN);
     }

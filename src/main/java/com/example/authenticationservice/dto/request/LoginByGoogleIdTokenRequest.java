@@ -10,8 +10,7 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class PermissionRequest {
-    @NotBlank(message = "Permission name must not be blank")
-    String name;
-    String description;
+public class LoginByGoogleIdTokenRequest {
+    @NotBlank(message = "Missing Google Id Token")
+    String googleIdToken;
 }

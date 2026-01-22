@@ -1,10 +1,9 @@
 package com.example.authenticationservice.entity;
 
+import com.example.authenticationservice.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-
-import java.util.Set;
 
 @Getter
 @Setter
@@ -13,21 +12,8 @@ import java.util.Set;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Entity
-@NamedEntityGraph(
-        name = "User.roles.permissions",
-        attributeNodes = {
-                @NamedAttributeNode(value = "roles", subgraph = "roles-subgraph")
-        },
-        subgraphs = {
-                @NamedSubgraph(
-                        name = "roles-subgraph",
-                        attributeNodes = {
-                                @NamedAttributeNode("permissions")
-                        }
-                )
-        }
-)
-public class User {
+@Table(name = "users")
+public class User extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     String id;
@@ -39,6 +25,7 @@ public class User {
     Boolean isVerified = false;
     @Builder.Default
     Boolean isDeleted = false;
-    @ManyToMany
-    Set<Role> roles;
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    Role role = Role.USER;
 }
