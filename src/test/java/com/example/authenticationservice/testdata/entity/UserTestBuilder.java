@@ -1,7 +1,7 @@
 package com.example.authenticationservice.testdata.entity;
 
-import com.example.authenticationservice.entity.User;
-import com.example.authenticationservice.enums.Role;
+import com.example.authenticationservice.user.User;
+import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.testdata.constant.TestConstants;
 
 public class UserTestBuilder {
@@ -39,4 +39,3 @@ public class UserTestBuilder {
         return User.builder().id(id).email(email).password(password).isVerified(isVerified).role(role).build();
     }
 }
-

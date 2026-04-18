@@ -38,6 +38,3 @@ app:
     email: admin@gmail.com
     password: admin123
     organization-id: dev-org-001
-google:
-  client-id: 948907050374-ksghsv4ku83fhhj5dbfitfqsfb883lip.apps.googleusercontent.com
-
