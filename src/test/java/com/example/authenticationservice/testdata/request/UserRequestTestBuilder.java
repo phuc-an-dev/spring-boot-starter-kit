@@ -1,6 +1,6 @@
 package com.example.authenticationservice.testdata.request;
 
-import com.example.authenticationservice.dto.request.UserRequest;
+import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.testdata.constant.TestConstants;
 
 public class UserRequestTestBuilder {

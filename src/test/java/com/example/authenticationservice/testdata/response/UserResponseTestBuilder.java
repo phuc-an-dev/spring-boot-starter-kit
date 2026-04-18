@@ -1,8 +1,8 @@
 package com.example.authenticationservice.testdata.response;
 
-import com.example.authenticationservice.dto.response.UserResponse;
-import com.example.authenticationservice.enums.Permission;
-import com.example.authenticationservice.enums.Role;
+import com.example.authenticationservice.user.dto.UserResponse;
+import com.example.authenticationservice.global.enums.Permission;
+import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.testdata.constant.TestConstants;
 
 import java.util.Set;

@@ -1,6 +1,6 @@
 package com.example.authenticationservice.testdata.response;
 
-import com.example.authenticationservice.dto.response.LoginResponse;
+import com.example.authenticationservice.auth.dto.LoginResponse;
 import com.example.authenticationservice.testdata.constant.TestConstants;
 
 public class LoginResponseTestBuilder {
