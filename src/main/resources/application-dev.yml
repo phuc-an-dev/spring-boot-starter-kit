@@ -1,19 +1,30 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3307/authentication_service
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DB_NAME:authentication_service}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC
     driverClassName: "com.mysql.cj.jdbc.Driver"
-    username: root
-    password: 1234
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:1234}
+    hikari:
+      maximum-pool-size: ${HIKARI_MAX_POOL_SIZE:10}
+      minimum-idle: ${HIKARI_MIN_IDLE:5}
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
   jpa:
-    show-sql: true
+    show-sql: false
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
   mail:
-    host: smtp.gmail.com
-    port: 465
-    username: anphucphamtrinh@gmail.com
-    password: kqyrnunodgqjyicf
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     protocol: smtps
     properties:
       mail:
@@ -22,19 +33,24 @@ spring:
           ssl:
             enable: true
   flyway:
-    locations: classpath:/db/migration, classpath:/dev/db/migration
+    locations: classpath:/db/migration
     baseline-on-migrate: true
-    enabled: false
+    enabled: true
 app:
-  jwtSecretKey: 417a2a7cb50eaa1afb908bb4fb6d9e7788e3561123a27470569217f65ba22a2c
-  accessTokenExpiresIn: 43200 # 12 hours
-  refreshTokenExpiresIn: 2592000 # 30 days
-  cookieExpiresIn: 43200 # 0.5 days
-  cookieDomain: localhost
+  jwtSecretKey: ${JWT_SECRET_KEY}
+  accessTokenExpiresIn: ${ACCESS_TOKEN_EXPIRES_IN:43200}
+  refreshTokenExpiresIn: ${REFRESH_TOKEN_EXPIRES_IN:2592000}
+  cookieExpiresIn: ${COOKIE_EXPIRES_IN:43200}
+  cookieDomain: ${COOKIE_DOMAIN:localhost}
   allowedOrigins:
-    - http://localhost:3001
-  clientUrl: http://localhost:3001
+    - ${CLIENT_URL:http://localhost:3001}
+  clientUrl: ${CLIENT_URL:http://localhost:3001}
   admin:
-    email: admin@gmail.com
-    password: admin123
-    organization-id: dev-org-001
+    email: ${ADMIN_EMAIL:admin@gmail.com}
+    password: ${ADMIN_PASSWORD}
+    organization-id: ${ADMIN_ORG_ID:dev-org-001}
+seeder:
+  manager:
+    password: ${SEEDER_MANAGER_PASSWORD}
+  user:
+    password: ${SEEDER_USER_PASSWORD}

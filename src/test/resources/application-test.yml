@@ -19,6 +19,19 @@ spring:
       path: /h2-console
   flyway:
     enabled: false
+app:
+  jwtSecretKey: test-secret-key-for-unit-tests-only-not-for-production
+  accessTokenExpiresIn: 3600
+  refreshTokenExpiresIn: 86400
+  cookieExpiresIn: 3600
+  cookieDomain: localhost
+  allowedOrigins:
+    - http://localhost:3001
+  clientUrl: http://localhost:3001
+  admin:
+    email: admin@test.com
+    password: Test@1234
+    organization-id: test-org
 logging:
   level:
     org.hibernate.SQL: DEBUG

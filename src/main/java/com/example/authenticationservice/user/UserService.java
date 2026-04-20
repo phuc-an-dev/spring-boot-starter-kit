@@ -1,5 +1,6 @@
 package com.example.authenticationservice.user;
 
+import com.example.authenticationservice.global.response.PageResponse;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.user.dto.UserResponse;
 import com.example.authenticationservice.global.enums.Role;
@@ -9,12 +10,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -48,12 +49,16 @@ public class UserService {
 
     @PreAuthorize("hasAuthority('user:delete')")
     public void deleteUser(String id) {
-        userRepository.deleteById(id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
+        user.setIsDeleted(true);
+        userRepository.save(user);
     }
 
     @PreAuthorize("hasAuthority('user:filter')")
-    public List<UserResponse> getAllUsers() {
-        return userRepository.findAll().stream().map(userMapper::toUserResponse).toList();
+    public PageResponse<UserResponse> getAllUsers(Pageable pageable) {
+        Page<UserResponse> page = userRepository.findAll(pageable).map(userMapper::toUserResponse);
+        return new PageResponse<>(page);
     }
 
     @PreAuthorize("hasAuthority('user:read')")

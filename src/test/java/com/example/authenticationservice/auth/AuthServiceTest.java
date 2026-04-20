@@ -147,16 +147,15 @@ public class AuthServiceTest {
         }
 
         @Test
-        @DisplayName("Should throw EntityNotFoundException when login with non existent email")
+        @DisplayName("Should throw ApplicationException with AUTHENTICATION_PASSWORD_NOT_MATCHED when login with non existent email")
         void givenNonExistentEmail_whenLogin_thenThrowEntityNotFoundException() {
             // Given
             given(userRepository.findByEmail(request.getEmail())).willReturn(Optional.empty());
             // When - Then
             assertThatThrownBy(() -> authService.login(request))
-                    .isInstanceOf(EntityNotFoundException.class)
-                    .hasMessage("User not found with email: " + request.getEmail())
+                    .isInstanceOf(ApplicationException.class)
                     .extracting("errorCode")
-                    .isEqualTo(ErrorCode.ENTITY_NOT_FOUND);
+                    .isEqualTo(ErrorCode.AUTHENTICATION_PASSWORD_NOT_MATCHED);
             then(passwordEncoder).should(never()).matches(anyString(), anyString());
         }
 

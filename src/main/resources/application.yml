@@ -1,7 +1,12 @@
-spring:
-  profiles:
-    active: test
 server:
   servlet:
     context-path: /authentication
-  port: 8080
+  port: ${SERVER_PORT:8080}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized

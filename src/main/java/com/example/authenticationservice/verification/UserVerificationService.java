@@ -11,13 +11,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserVerificationService {
-    private static final int FIVE_MINUTES_IN_MS = 5 * 60 * 1000;
+    private static final int VERIFICATION_CODE_EXPIRY_MINUTES = 5;
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     UserVerificationRepository userVerificationRepository;
     UserRepository userRepository;
     MailService mailService;
@@ -31,29 +34,31 @@ public class UserVerificationService {
     }
 
     public void sendVerifiedCode(String email) {
-        UserVerification userVerification = userVerificationRepository.findById(email).orElseGet(() -> UserVerification.builder().email(email).build());
+        UserVerification userVerification = userVerificationRepository.findById(email)
+                .orElseGet(() -> UserVerification.builder().email(email).build());
         String code = generateVerificationCode();
+        Instant now = Instant.now();
         userVerification.setVerifiedCode(code);
-        userVerification.setVerificationSentAt(new Date());
-        userVerification.setVerificationExpiresAt(new Date(System.currentTimeMillis() + FIVE_MINUTES_IN_MS));
+        userVerification.setVerificationSentAt(now);
+        userVerification.setVerificationExpiresAt(now.plus(VERIFICATION_CODE_EXPIRY_MINUTES, ChronoUnit.MINUTES));
         userVerificationRepository.save(userVerification);
         mailService.sendVerifyCode(email, code);
     }
 
     public String generateVerificationCode() {
-        return String.valueOf(100000 + (int) (Math.random() * 900000));
+        return String.valueOf(100000 + SECURE_RANDOM.nextInt(900000));
     }
 
     public void confirmVerifiedCode(ConfirmVerifiedCodeRequest confirmVerifiedCodeRequest) {
         String email = confirmVerifiedCodeRequest.getEmail();
         User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found with this email: " + email));
-        UserVerification userVerification = userVerificationRepository.findById(email).orElseThrow(() -> new EntityNotFoundException("User verification not found with this email: " + email));
+        UserVerification userVerification = userVerificationRepository.findById(email)
+                .orElseThrow(() -> new EntityNotFoundException("User verification not found with this email: " + email));
         String code = confirmVerifiedCodeRequest.getCode();
         if (!code.equals(userVerification.getVerifiedCode())) {
             throw new ApplicationException(ErrorCode.VERIFICATION_CODE_INVALID);
         }
-        Date verificationExpiresAt = userVerification.getVerificationExpiresAt();
-        if (verificationExpiresAt.compareTo(new Date()) < 0) {
+        if (userVerification.getVerificationExpiresAt().isBefore(Instant.now())) {
             throw new ApplicationException(ErrorCode.VERIFICATION_CODE_EXPIRED);
         }
         user.setIsVerified(true);

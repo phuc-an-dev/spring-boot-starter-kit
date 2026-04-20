@@ -12,6 +12,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import jakarta.validation.ConstraintViolationException;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -54,6 +56,24 @@ public class ApplicationExceptionHandler {
                 .success(false)
                 .build();
         return ResponseEntity.status(ErrorCode.REQUEST_HANDLE_ERROR.getHttpStatus()).body(response);
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<?> handleConstraintViolation(ConstraintViolationException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getConstraintViolations().forEach(v -> {
+            String field = v.getPropertyPath().toString();
+            errors.put(field, v.getMessage());
+        });
+        String firstMessage = errors.values().iterator().next();
+        log.error("Constraint violation: {}", firstMessage);
+        ErrorApiResponse<?> response = ErrorApiResponse.<Map<String, String>>builder()
+                .errorCode(ErrorCode.VALIDATION_ERROR.getCode())
+                .message(firstMessage)
+                .errors(errors)
+                .success(false)
+                .build();
+        return ResponseEntity.status(ErrorCode.VALIDATION_ERROR.getHttpStatus()).body(response);
     }
 
     @ExceptionHandler(ApplicationException.class)

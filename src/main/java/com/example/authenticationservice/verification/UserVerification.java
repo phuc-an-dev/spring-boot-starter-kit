@@ -5,7 +5,7 @@ import jakarta.persistence.Id;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-import java.util.Date;
+import java.time.Instant;
 
 @Entity
 @Getter
@@ -18,6 +18,6 @@ public class UserVerification {
     @Id
     String email;
     String verifiedCode;
-    Date verificationExpiresAt;
-    Date verificationSentAt;
+    Instant verificationExpiresAt;
+    Instant verificationSentAt;
 }

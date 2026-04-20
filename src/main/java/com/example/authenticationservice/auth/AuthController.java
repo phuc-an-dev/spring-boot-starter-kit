@@ -1,6 +1,7 @@
 package com.example.authenticationservice.auth;
 
 import com.example.authenticationservice.verification.dto.ConfirmVerifiedCodeRequest;
+import com.example.authenticationservice.verification.dto.ResendVerifyCodeRequest;
 import com.example.authenticationservice.auth.dto.LoginRequest;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.auth.dto.LoginResponse;
@@ -8,7 +9,6 @@ import com.example.authenticationservice.global.response.SuccessApiResponse;
 import com.example.authenticationservice.user.dto.UserResponse;
 import com.example.authenticationservice.verification.UserVerificationService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -42,8 +42,8 @@ public class AuthController {
     }
 
     @PostMapping("/resend-verify-code")
-    public ResponseEntity<?> resendVerifyCode(@RequestBody @NotBlank(message = "Email must not be blank") String email) {
-        userVerificationService.resendVerificationCode(email);
+    public ResponseEntity<?> resendVerifyCode(@RequestBody @Valid ResendVerifyCodeRequest request) {
+        userVerificationService.resendVerificationCode(request.getEmail());
         return ResponseEntity.ok(new SuccessApiResponse<>());
     }
 

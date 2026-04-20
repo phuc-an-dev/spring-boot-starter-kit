@@ -1,13 +1,15 @@
 package com.example.authenticationservice.user;
 
+import com.example.authenticationservice.global.response.PageResponse;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.global.response.SuccessApiResponse;
 import com.example.authenticationservice.user.dto.UserResponse;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,12 +27,13 @@ public class UserController {
     }
 
     @GetMapping
-    ResponseEntity<?> getAllUsers() {
-        return ResponseEntity.ok(new SuccessApiResponse<>(userService.getAllUsers()));
+    ResponseEntity<?> getAllUsers(@PageableDefault(size = 20) Pageable pageable) {
+        PageResponse<UserResponse> page = userService.getAllUsers(pageable);
+        return ResponseEntity.ok(new SuccessApiResponse<>(page));
     }
 
     @GetMapping("/{userId}")
-    ResponseEntity<?> getUserById(@NotBlank @PathVariable("userId") String id) {
+    ResponseEntity<?> getUserById(@PathVariable("userId") String id) {
         return ResponseEntity.ok(new SuccessApiResponse<>(userService.getUser(id)));
     }
 

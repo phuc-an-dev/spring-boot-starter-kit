@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
@@ -23,6 +24,12 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
     AdminProperties adminProperties;
     UserRepository userRepository;
     PasswordEncoder passwordEncoder;
+
+    @Value("${seeder.manager.password}")
+    String managerPassword;
+
+    @Value("${seeder.user.password}")
+    String userPassword;
 
     @Override
     public void run(ApplicationArguments args) {
@@ -58,7 +65,7 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
         User managerUser = User.builder()
                 .organizationId("2")
                 .email(email)
-                .password(passwordEncoder.encode("1234"))
+                .password(passwordEncoder.encode(managerPassword))
                 .role(Role.MANAGER)
                 .isVerified(true)
                 .build();
@@ -75,7 +82,7 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
         User user = User.builder()
                 .organizationId("2")
                 .email(email)
-                .password(passwordEncoder.encode("1234"))
+                .password(passwordEncoder.encode(userPassword))
                 .role(Role.USER)
                 .isVerified(true)
                 .build();

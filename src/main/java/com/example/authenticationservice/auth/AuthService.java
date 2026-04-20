@@ -58,7 +58,8 @@ public class AuthService {
 
     public LoginResponse login(LoginRequest loginRequest) {
         String email = loginRequest.getEmail();
-        User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found with email: " + email));
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ApplicationException(ErrorCode.AUTHENTICATION_PASSWORD_NOT_MATCHED));
         if (!user.getIsVerified()) {
             userVerificationService.sendVerifiedCode(user.getEmail());
             throw new ApplicationException(ErrorCode.AUTHENTICATION_ACCOUNT_NOT_VERIFIED);

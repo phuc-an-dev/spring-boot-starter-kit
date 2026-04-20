@@ -11,7 +11,7 @@ import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Getter
 @Setter
@@ -23,12 +23,12 @@ import java.time.LocalDateTime;
 public abstract class BaseEntity {
     @CreatedDate
     @Column(nullable = false, updatable = false)
-    LocalDateTime createdAt;
+    Instant createdAt;
     @LastModifiedDate
-    LocalDateTime updatedAt;
+    Instant updatedAt;
     @CreatedBy
     @Column(updatable = false)
-    private String createdBy;
+    String createdBy;
     @LastModifiedBy
-    private String modifiedBy;
+    String modifiedBy;
 }

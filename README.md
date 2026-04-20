@@ -7,8 +7,11 @@ A Spring Boot authentication microservice with JWT-based security, email verific
 - **Java 21** / **Spring Boot 3.5.5**
 - Spring Security + OAuth2 Resource Server (JWT / HS256)
 - Spring Data JPA + Flyway (MySQL in production, H2 in tests)
+- Spring Cache + Caffeine (token revocation cache)
+- ShedLock (distributed scheduler lock)
 - MapStruct, Lombok
-- JavaMail (SMTP / Gmail)
+- JavaMail (SMTP / Gmail) — sent asynchronously
+- SpringDoc OpenAPI (Swagger UI at `/swagger-ui.html`)
 - JaCoCo for code coverage
 
 ## Prerequisites
@@ -26,34 +29,75 @@ A Spring Boot authentication microservice with JWT-based security, email verific
 git clone <repo-url>
 cd authentication-service
 
-# 2. Start MySQL (dev profile requires localhost:3307)
-# database: authentication_service, user: root, password: 1234
+# 2. Copy env template and fill in your values
+cp .env.example .env
+# Edit .env with your secrets (see Environment Variables section below)
 
-# 3. Run in development mode
+# 3. Start MySQL (or use docker-compose)
+docker-compose up mysql -d
+
+# 4. Run in development mode
+source .env  # or set vars in your shell / IDE run config
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Service will be available at `http://localhost:8080/authentication`.
+Service is available at `http://localhost:8080/authentication`.  
+Swagger UI: `http://localhost:8080/authentication/swagger-ui.html`  
+Health: `http://localhost:8080/authentication/actuator/health`
 
-## Configuration
+### Run with Docker Compose (full stack)
 
-### `application-dev.yml` (key properties)
-
-```yaml
-app:
-  jwtSecretKey: <your-256-bit-hex-key>
-  accessTokenExpiresIn: 43200      # 12 hours (seconds)
-  refreshTokenExpiresIn: 2592000   # 30 days (seconds)
-  cookieDomain: localhost
-  allowedOrigins:
-    - http://localhost:3001
-  admin:
-    email: admin@gmail.com
-    password: admin123
-    organization-id: dev-org-001
+```bash
+cp .env.example .env   # fill in your values
+docker-compose up --build
 ```
 
-Mail is sent via Gmail SMTPS (port 465). Set `spring.mail.username` and configure an App Password.
+## Environment Variables
+
+All sensitive configuration is passed through environment variables. **Never commit real values.**
+
+Copy [.env.example](.env.example) to `.env` (git-ignored) and fill in the values.
+
+### Required variables
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `JWT_SECRET_KEY` | 256-bit hex key for HS256 signing | `openssl rand -hex 32` |
+| `MAIL_USERNAME` | Gmail address for sending verification emails | `you@gmail.com` |
+| `MAIL_PASSWORD` | Gmail [App Password](https://support.google.com/accounts/answer/185833) (not your account password) | `abcd efgh ijkl mnop` |
+| `ADMIN_PASSWORD` | Password for the seeded admin account | `Admin@SecurePass1` |
+| `SEEDER_MANAGER_PASSWORD` | Password for seeded manager account (dev profile) | `Manager@SecurePass1` |
+| `SEEDER_USER_PASSWORD` | Password for seeded user account (dev profile) | `User@SecurePass1` |
+| `DB_PASSWORD` | MySQL root password | `your_db_password` |
+
+### Optional variables (have defaults)
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `DB_HOST` | `localhost` | MySQL host |
+| `DB_PORT` | `3307` | MySQL port |
+| `DB_NAME` | `authentication_service` | Database name |
+| `DB_USERNAME` | `root` | MySQL username |
+| `ADMIN_EMAIL` | `admin@gmail.com` | Admin account email |
+| `ADMIN_ORG_ID` | `org-001` | Admin organization ID |
+| `CLIENT_URL` | `http://localhost:3001` | Frontend URL (CORS + cookie domain) |
+| `COOKIE_DOMAIN` | `localhost` | Domain for HTTP-only cookies |
+| `SERVER_PORT` | `8080` | Server port |
+| `ACCESS_TOKEN_EXPIRES_IN` | `43200` | Access token TTL in seconds (12h) |
+| `REFRESH_TOKEN_EXPIRES_IN` | `2592000` | Refresh token TTL in seconds (30d) |
+
+### Generating a JWT secret key
+
+```bash
+openssl rand -hex 32
+```
+
+### Setting up Gmail App Password
+
+1. Enable 2-Step Verification on your Google account.
+2. Go to **Google Account → Security → App Passwords**.
+3. Generate a new App Password for "Mail".
+4. Set `MAIL_PASSWORD` to the generated 16-character password (spaces optional).
 
 ## API Reference
 
@@ -72,13 +116,21 @@ Base path: `/authentication`
 
 ### Users — `/api/v1/users` (JWT required)
 
-| Method | Endpoint | Required Permission |
-|--------|----------|---------------------|
-| `POST` | `/` | `user:create` |
-| `GET` | `/` | `user:filter` |
-| `GET` | `/{userId}` | `user:read` |
-| `GET` | `/my-info` | `user:self:read` |
-| `DELETE` | `/{userId}` | `user:delete` |
+| Method | Endpoint | Required Permission | Notes |
+|--------|----------|---------------------|-------|
+| `POST` | `/` | `user:create` | |
+| `GET` | `/` | `user:filter` | Paginated: `?page=0&size=20&sort=email&dir=asc` |
+| `GET` | `/{userId}` | `user:read` | |
+| `GET` | `/my-info` | `user:self:read` | |
+| `DELETE` | `/{userId}` | `user:delete` | Soft delete |
+
+### Pagination
+
+`GET /api/v1/users` accepts standard Spring `Pageable` params:
+
+```
+?page=0&size=20&sort=email,asc
+```
 
 ### Response format
 
@@ -86,16 +138,22 @@ Base path: `/authentication`
 // Success
 { "success": true, "message": "Success", "data": { ... } }
 
+// Paginated success
+{ "success": true, "data": { "page": 0, "pageSize": 20, "totalPages": 5, "data": [...] } }
+
 // Error
 { "success": false, "errorCode": 102, "message": "Validation failed", "errors": { ... } }
 ```
 
 ## Security
 
-- JWT tokens are stored as **HTTP-only cookies** (`access_token`, `refresh_token`).
+- JWT tokens stored as **HTTP-only, Secure, SameSite=Strict cookies** (`access_token`, `refresh_token`).
 - `CookieBearerTokenResolver` reads the cookie first, then falls back to `Authorization: Bearer`.
-- Every request validates the JWT signature and checks a **revocation blacklist** (`revoked_tokens` table).
-- Passwords must be 8–32 characters and contain uppercase, lowercase, digit, and a special character (`.?!@&`).
+- Every request validates the JWT signature and checks a **revocation blacklist** (cached in Caffeine, backed by `revoked_tokens` table).
+- CORS locked to `CLIENT_URL`; only configured origins are allowed.
+- Login returns the same error whether the email or password is wrong (prevents account enumeration).
+- Verification codes generated with `SecureRandom`.
+- Passwords: 8–32 characters with uppercase, lowercase, digit, and a special character (`.?!@&`).
 
 ## Role & Permission Model
 
@@ -109,22 +167,23 @@ JWT `scope` claim format: `ROLE_<ROLE> perm1 perm2 ...`
 
 ## Database
 
-Migrations are managed by **Flyway** (disabled in test profile):
+Migrations managed by **Flyway**:
 
 | Migration | Description |
 |-----------|-------------|
 | `V1__init_schema.sql` | `user` and `user_verification` tables |
-| `V2__create_revoked_tokens_table.sql` | `revoked_tokens` table with index on `expires_at` |
+| `V2__create_revoked_tokens_table.sql` | `revoked_tokens` table |
+| `V3__create_shedlock_table.sql` | `shedlock` table for distributed scheduler lock |
 
 ## Development Seeder
 
 On `dev` profile startup, three users are seeded automatically:
 
-| Email | Role |
-|-------|------|
-| `admin@gmail.com` | `ADMIN` |
-| `manager@gmail.com` | `MANAGER` |
-| `user@gmail.com` | `USER` |
+| Email | Role | Password env var |
+|-------|------|-----------------|
+| `$ADMIN_EMAIL` | `ADMIN` | `ADMIN_PASSWORD` |
+| `manager@gmail.com` | `MANAGER` | `SEEDER_MANAGER_PASSWORD` |
+| `user@gmail.com` | `USER` | `SEEDER_USER_PASSWORD` |
 
 Seeding is skipped if the email already exists.
 
@@ -155,7 +214,8 @@ src/main/java/com/example/authenticationservice/
 ├── verification/   UserVerification (entity), UserVerificationService, MailService, dto/
 ├── token/          TokenService, TokenRevocationService, CookieService, RevokedToken (entity)
 └── global/
-    ├── config/     SecurityConfig, CustomJwtDecoder, ApplicationExceptionHandler, ...
+    ├── config/     SecurityConfig, CacheConfig, AsyncConfig, SchedulingConfig,
+    │               CustomJwtDecoder, ApplicationExceptionHandler, ...
     ├── entity/     BaseEntity (JPA audit superclass)
     ├── enums/      ErrorCode, Role, Permission
     ├── exception/  ApplicationException and subclasses

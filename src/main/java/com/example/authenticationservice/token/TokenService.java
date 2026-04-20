@@ -69,7 +69,6 @@ public class TokenService {
         }
         stringJoiner.add("ROLE_" + user.getRole());
         user.getRole().getPermissions().forEach(permission -> stringJoiner.add(permission.getPermission()));
-        log.info(stringJoiner.toString());
         return stringJoiner.toString();
     }
 
