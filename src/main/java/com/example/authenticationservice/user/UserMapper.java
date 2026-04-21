@@ -16,6 +16,6 @@ public interface UserMapper {
     @Mapping(target = "role", ignore = true)
     User toUser(UserRequest userRequest);
 
-//    @Mapping(target = "permissionSet", source = "role.permissions")
+    @Mapping(target = "permissionSet", source = "role.permissions")
     UserResponse toUserResponse(User user);
 }

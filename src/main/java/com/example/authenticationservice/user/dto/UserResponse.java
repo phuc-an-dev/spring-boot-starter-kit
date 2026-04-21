@@ -19,6 +19,7 @@ import java.util.Set;
 public class UserResponse {
     String id;
     String email;
+    String organizationId;
     Role role;
     Set<Permission> permissionSet;
 }

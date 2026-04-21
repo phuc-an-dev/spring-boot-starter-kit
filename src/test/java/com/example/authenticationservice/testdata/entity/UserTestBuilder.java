@@ -10,6 +10,7 @@ public class UserTestBuilder {
     private String password = TestConstants.VALID_PASSWORD;
     private boolean isVerified = false;
     private Role role = Role.USER;
+    private String organizationId;
 
     public static UserTestBuilder aUser() {
         return new UserTestBuilder();
@@ -35,7 +36,17 @@ public class UserTestBuilder {
         return this;
     }
 
+    public UserTestBuilder withOrganizationId(String orgId) {
+        this.organizationId = orgId;
+        return this;
+    }
+
+    public UserTestBuilder withManagerRole() {
+        this.role = Role.MANAGER;
+        return this;
+    }
+
     public User build() {
-        return User.builder().id(id).email(email).password(password).isVerified(isVerified).role(role).build();
+        return User.builder().id(id).email(email).password(password).isVerified(isVerified).role(role).organizationId(organizationId).build();
     }
 }

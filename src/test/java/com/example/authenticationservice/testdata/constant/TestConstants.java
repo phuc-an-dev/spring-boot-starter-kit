@@ -16,6 +16,9 @@ public final class TestConstants {
 
     // User Constants
     public static final String USER_ID = "user-123";
+    public static final String ORG_ID = "org-456";
+    public static final String OTHER_ORG_ID = "org-789";
+    public static final String EMPLOYEE_EMAIL = "employee@example.com";
 
     // Error Messages
     public static final String EMAIL_ALREADY_EXISTS_MSG = "Email already existed";

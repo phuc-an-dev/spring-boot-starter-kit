@@ -31,7 +31,8 @@ public enum ErrorCode {
     AUTHENTICATION_PASSWORD_NOT_MATCHED(1004, "Password does not match", HttpStatus.UNAUTHORIZED),
     AUTHENTICATION_PERMISSION_DENIED(1005, "Permission denied", HttpStatus.FORBIDDEN),
     AUTHENTICATION_ACCOUNT_NOT_VERIFIED(1006, "Account is not verified", HttpStatus.FORBIDDEN),
-    UNAUTHORIZED(1007, "Unauthorized", HttpStatus.UNAUTHORIZED);
+    UNAUTHORIZED(1007, "Unauthorized", HttpStatus.UNAUTHORIZED),
+    MISSING_CLAIM(1008, "Essential claim is missing in token", HttpStatus.UNAUTHORIZED);
 
     private final int code;
     private final String message;

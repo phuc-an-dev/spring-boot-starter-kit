@@ -1,15 +1,18 @@
 package com.example.authenticationservice.user;
 
+import com.example.authenticationservice.global.config.UserContext;
+import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.global.response.PageResponse;
-import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.global.response.SuccessApiResponse;
+import com.example.authenticationservice.user.dto.EmployeeRequest;
+import com.example.authenticationservice.user.dto.UpdateEmployeeRequest;
+import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.user.dto.UserResponse;
+import com.example.authenticationservice.user.dto.filter.UserQueryRequest;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,9 +30,35 @@ public class UserController {
     }
 
     @GetMapping
-    ResponseEntity<?> getAllUsers(@PageableDefault(size = 20) Pageable pageable) {
-        PageResponse<UserResponse> page = userService.getAllUsers(pageable);
+    ResponseEntity<?> getAllUsers(UserQueryRequest request, UserContext ctx) {
+        PageResponse<UserResponse> page = userService.getAllUsers(request, ctx.getOrgId(), ctx.getRole());
         return ResponseEntity.ok(new SuccessApiResponse<>(page));
+    }
+
+    @PostMapping("/employees")
+    ResponseEntity<?> createEmployee(@RequestBody @Valid EmployeeRequest request, UserContext ctx) {
+        UserResponse response = userService.createEmployee(request, ctx.getOrgId());
+        return ResponseEntity.ok(new SuccessApiResponse<>("Employee created successfully", response));
+    }
+
+    @DeleteMapping("/employees/{employeeId}")
+    ResponseEntity<?> deleteEmployee(@PathVariable String employeeId, UserContext ctx) {
+        userService.deleteEmployee(employeeId, ctx.getOrgId());
+        return ResponseEntity.ok(new SuccessApiResponse<>("Employee deleted successfully"));
+    }
+
+    @PutMapping("/employees/{employeeId}")
+    ResponseEntity<?> updateEmployee(@PathVariable String employeeId,
+                                     @RequestBody @Valid UpdateEmployeeRequest request,
+                                     UserContext ctx) {
+        UserResponse response = userService.updateEmployee(employeeId, request, ctx.getOrgId());
+        return ResponseEntity.ok(new SuccessApiResponse<>("Employee updated successfully", response));
+    }
+
+    @PostMapping("/employees/{employeeId}/resend-verification")
+    ResponseEntity<?> resendVerification(@PathVariable String employeeId, UserContext ctx) {
+        userService.resendVerificationForEmployee(employeeId, ctx.getOrgId());
+        return ResponseEntity.ok(new SuccessApiResponse<>("Verification code resent successfully"));
     }
 
     @GetMapping("/{userId}")
