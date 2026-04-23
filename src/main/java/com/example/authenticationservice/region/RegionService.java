@@ -75,7 +75,7 @@ public class RegionService {
 
         for (RegionResponse regionResponse : regionResponseList) {
             SubRegionGroup group = subRegionGroupMap.get(regionResponse.getId());
-            regionResponse.setSubRegionList(group != null ? group.subRegionList() : List.of());
+            regionResponse.setSubRegionList(group != null ? group.getSubRegionList() : List.of());
         }
     }
 

@@ -34,18 +34,44 @@ All collection variables must have a suffix indicating their type. Plural names 
 
 ## 4. Configuration Management
 - **Forbidden:** Do not use `@Value("${...}")` annotation to inject properties.
+- **Forbidden:** Do not use Java `record`.
 - **Required:** Use `@ConfigurationProperties(prefix = "...")` for mapping configuration properties to structured POJO classes.
+- **Required:** Use standard classes with Lombok annotations (`@Getter`, `@Setter`, `@FieldDefaults`) instead.
 - **Location:** Place all configuration property classes in the `global.properties` package.
 - **Benefits:** Type safety, grouping related properties, and better validation support.
 
+**Good:**
+```java
+@Getter
+@Setter
+@ConfigurationProperties(prefix = "app.security")
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class SecurityProperties {
+    String secretKey;
+    long tokenExpiration;
+}
+```
+
+**Bad:**
+```java
+public record SecurityProperties(String secretKey, long tokenExpiration) {}
+```
+
 ## 5. Avoid Deeply Nested Generics
 - **Forbidden:** Do not use deeply nested generics like `Map<String, List<T>>` or `List<Map<String, Object>>` in method signatures or variable declarations.
-- **Required:** Encapsulate the nested structure into a dedicated `record` or `class`.
+- **Forbidden:** Do not use Java `record`.
+- **Required:** Encapsulate the nested structure into a dedicated Lombok-annotated class.
 - **Goal:** Improve readability and make the code's intent clearer.
 
 **Good:**
 ```java
-public record SubRegionGroup(List<SubRegionResponse> subRegionList) {}
+@Data
+@AllArgsConstructor(staticName = "of")
+@NoArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class SubRegionGroup {
+    List<SubRegionResponse> subRegionList;
+}
 // Then use:
 Map<String, SubRegionGroup> subRegionGroupMap = ...
 ```
@@ -53,16 +79,4 @@ Map<String, SubRegionGroup> subRegionGroupMap = ...
 **Bad:**
 ```java
 Map<String, List<SubRegionResponse>> subRegionListByRegionIdMap = ...
-```
-
-**Good:**
-```java
-@ConfigurationProperties(prefix = "app.security")
-public record SecurityProperties(String secretKey, long tokenExpiration) {}
-```
-
-**Bad:**
-```java
-@Value("${app.security.secret-key}")
-private String secretKey;
 ```
