@@ -38,6 +38,23 @@ All collection variables must have a suffix indicating their type. Plural names 
 - **Location:** Place all configuration property classes in the `global.properties` package.
 - **Benefits:** Type safety, grouping related properties, and better validation support.
 
+## 5. Avoid Deeply Nested Generics
+- **Forbidden:** Do not use deeply nested generics like `Map<String, List<T>>` or `List<Map<String, Object>>` in method signatures or variable declarations.
+- **Required:** Encapsulate the nested structure into a dedicated `record` or `class`.
+- **Goal:** Improve readability and make the code's intent clearer.
+
+**Good:**
+```java
+public record SubRegionGroup(List<SubRegionResponse> subRegionList) {}
+// Then use:
+Map<String, SubRegionGroup> subRegionGroupMap = ...
+```
+
+**Bad:**
+```java
+Map<String, List<SubRegionResponse>> subRegionListByRegionIdMap = ...
+```
+
 **Good:**
 ```java
 @ConfigurationProperties(prefix = "app.security")

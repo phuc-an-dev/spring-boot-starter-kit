@@ -6,6 +6,7 @@ import com.example.authenticationservice.region.dto.RegionQueryRequest;
 import com.example.authenticationservice.region.dto.RegionQueryRequest.Include;
 import com.example.authenticationservice.region.dto.RegionRequest;
 import com.example.authenticationservice.region.dto.RegionResponse;
+import com.example.authenticationservice.region.dto.SubRegionGroup;
 import com.example.authenticationservice.subregion.SubRegion;
 import com.example.authenticationservice.subregion.SubRegionMapper;
 import com.example.authenticationservice.subregion.SubRegionRepository;
@@ -62,13 +63,19 @@ public class RegionService {
         List<String> regionIdList = regionResponseList.stream()
                 .map(RegionResponse::getId)
                 .toList();
+
         List<SubRegion> subRegionList = subRegionRepository.findByRegionIdIn(regionIdList);
-        Map<String, List<SubRegionResponse>> subRegionListByRegionIdMap = subRegionList.stream()
+
+        Map<String, SubRegionGroup> subRegionGroupMap = subRegionList.stream()
                 .map(subRegionMapper::toResponse)
-                .collect(Collectors.groupingBy(sr -> sr.getRegion().getId()));
-        
+                .collect(Collectors.groupingBy(
+                        sr -> sr.getRegion().getId(),
+                        Collectors.collectingAndThen(Collectors.toList(), SubRegionGroup::of)
+                ));
+
         for (RegionResponse regionResponse : regionResponseList) {
-            regionResponse.setSubRegions(subRegionListByRegionIdMap.getOrDefault(regionResponse.getId(), List.of()));
+            SubRegionGroup group = subRegionGroupMap.get(regionResponse.getId());
+            regionResponse.setSubRegionList(group != null ? group.subRegionList() : List.of());
         }
     }
 
