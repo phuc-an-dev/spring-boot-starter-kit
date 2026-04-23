@@ -14,7 +14,8 @@ import lombok.experimental.SuperBuilder;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ErrorApiResponse<T> extends ApiResponse {
-    @Builder.Default int errorCode = ErrorCode.UNKNOWN_ERROR.getCode();
+    @Builder.Default
+    int errorCode = ErrorCode.UNKNOWN_ERROR.getCode();
     T errors;
 
     public ErrorApiResponse(ApplicationException ex) {

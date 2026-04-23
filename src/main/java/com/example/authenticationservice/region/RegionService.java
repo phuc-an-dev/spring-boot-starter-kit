@@ -10,10 +10,6 @@ import com.example.authenticationservice.region.dto.SubRegionGroup;
 import com.example.authenticationservice.subregion.SubRegion;
 import com.example.authenticationservice.subregion.SubRegionMapper;
 import com.example.authenticationservice.subregion.SubRegionRepository;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,6 +17,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

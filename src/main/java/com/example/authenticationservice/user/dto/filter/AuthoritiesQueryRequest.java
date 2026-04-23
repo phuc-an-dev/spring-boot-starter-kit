@@ -1,13 +1,14 @@
 package com.example.authenticationservice.user.dto.filter;
 
 import com.example.authenticationservice.global.utils.SpecificationUtils;
-import java.util.ArrayList;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @FieldDefaults(level = AccessLevel.PROTECTED)

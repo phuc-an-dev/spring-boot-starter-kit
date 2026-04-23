@@ -1,11 +1,5 @@
 package com.example.authenticationservice.subregion;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.BDDMockito.then;
-
 import com.example.authenticationservice.global.exception.EntityNotFoundException;
 import com.example.authenticationservice.global.response.PageResponse;
 import com.example.authenticationservice.region.Region;
@@ -14,8 +8,6 @@ import com.example.authenticationservice.subregion.dto.SubRegionQueryRequest;
 import com.example.authenticationservice.subregion.dto.SubRegionRequest;
 import com.example.authenticationservice.subregion.dto.SubRegionResponse;
 import com.example.authenticationservice.testdata.entity.SubRegionTestBuilder;
-import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -28,13 +20,26 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+
 @ExtendWith(MockitoExtension.class)
 @DisplayName("SubRegionService Tests")
 class SubRegionServiceTest {
-    @Mock private SubRegionRepository subRegionRepository;
-    @Mock private RegionRepository regionRepository;
-    @Mock private SubRegionMapper subRegionMapper;
-    @InjectMocks private SubRegionService subRegionService;
+    @Mock
+    private SubRegionRepository subRegionRepository;
+    @Mock
+    private RegionRepository regionRepository;
+    @Mock
+    private SubRegionMapper subRegionMapper;
+    @InjectMocks
+    private SubRegionService subRegionService;
 
     @Nested
     @DisplayName("create() Tests")

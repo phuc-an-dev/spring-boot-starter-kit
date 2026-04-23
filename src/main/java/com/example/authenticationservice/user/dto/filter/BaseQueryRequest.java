@@ -1,10 +1,6 @@
 package com.example.authenticationservice.user.dto.filter;
 
 import com.example.authenticationservice.global.enums.TimezoneId;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,6 +11,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 @Data
 @NoArgsConstructor
@@ -29,10 +30,14 @@ public abstract class BaseQueryRequest<T> {
     String order = "";
     String isDeleted = "false";
 
-    /** Format: yyyy-MM-dd HH:mm:ss in the given timezone */
+    /**
+     * Format: yyyy-MM-dd HH:mm:ss in the given timezone
+     */
     String fromTime = "";
 
-    /** Format: yyyy-MM-dd HH:mm:ss in the given timezone */
+    /**
+     * Format: yyyy-MM-dd HH:mm:ss in the given timezone
+     */
     String toTime = "";
 
     TimezoneId timezone = TimezoneId.UTC;

@@ -1,11 +1,5 @@
 package com.example.authenticationservice.auth;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.BDDMockito.*;
-
 import com.example.authenticationservice.auth.dto.LoginRequest;
 import com.example.authenticationservice.auth.dto.LoginResponse;
 import com.example.authenticationservice.global.enums.ErrorCode;
@@ -24,7 +18,6 @@ import com.example.authenticationservice.user.UserRepository;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.user.dto.UserResponse;
 import com.example.authenticationservice.verification.UserVerificationService;
-import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -36,17 +29,33 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.BDDMockito.*;
+
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AuthService Tests")
 public class AuthServiceTest {
-    @Mock private UserRepository userRepository;
-    @Mock private UserMapper userMapper;
-    @Mock private PasswordEncoder passwordEncoder;
-    @Mock private UserVerificationService userVerificationService;
-    @Mock private TokenService tokenService;
-    @Mock private CookieService cookieService;
-    @Mock private TokenRevocationService tokenRevocationService;
-    @InjectMocks private AuthService authService;
+    @Mock
+    private UserRepository userRepository;
+    @Mock
+    private UserMapper userMapper;
+    @Mock
+    private PasswordEncoder passwordEncoder;
+    @Mock
+    private UserVerificationService userVerificationService;
+    @Mock
+    private TokenService tokenService;
+    @Mock
+    private CookieService cookieService;
+    @Mock
+    private TokenRevocationService tokenRevocationService;
+    @InjectMocks
+    private AuthService authService;
 
     @Nested
     @DisplayName("Register Method")

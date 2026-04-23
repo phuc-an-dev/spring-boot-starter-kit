@@ -1,12 +1,13 @@
 package com.example.authenticationservice.global.enums;
 
-import static com.example.authenticationservice.global.enums.Permission.*;
-
-import java.util.Set;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+
+import java.util.Set;
+
+import static com.example.authenticationservice.global.enums.Permission.*;
 
 @Getter
 @AllArgsConstructor

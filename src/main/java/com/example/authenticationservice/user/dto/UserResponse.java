@@ -2,9 +2,10 @@ package com.example.authenticationservice.user.dto;
 
 import com.example.authenticationservice.global.enums.Permission;
 import com.example.authenticationservice.global.enums.Role;
-import java.util.Set;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
+import java.util.Set;
 
 @Data
 @Builder

@@ -1,11 +1,5 @@
 package com.example.authenticationservice.user;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.BDDMockito.*;
-
 import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.global.exception.ApplicationValidationException;
 import com.example.authenticationservice.global.exception.EntityNotFoundException;
@@ -20,9 +14,6 @@ import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.user.dto.UserResponse;
 import com.example.authenticationservice.user.dto.filter.UserQueryRequest;
 import com.example.authenticationservice.verification.UserVerificationService;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -40,14 +31,29 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.BDDMockito.*;
+
 @ExtendWith(MockitoExtension.class)
 @DisplayName("UserService Tests")
 class UserServiceTest {
-    @Mock private UserRepository userRepository;
-    @Mock private UserMapper userMapper;
-    @Mock private PasswordEncoder passwordEncoder;
-    @Mock private UserVerificationService userVerificationService;
-    @InjectMocks private UserService userService;
+    @Mock
+    private UserRepository userRepository;
+    @Mock
+    private UserMapper userMapper;
+    @Mock
+    private PasswordEncoder passwordEncoder;
+    @Mock
+    private UserVerificationService userVerificationService;
+    @InjectMocks
+    private UserService userService;
 
     // ─────────────────────────────── getAllUsers ───────────────────────────────
     @Nested
@@ -134,7 +140,7 @@ class UserServiceTest {
         @DisplayName(
                 "MANAGER should not be able to bypass scope by setting different org in request")
         void
-                givenManagerRole_whenGetAllUsersWithDifferentOrgInRequest_thenScopeOverriddenWithCallerOrg() {
+        givenManagerRole_whenGetAllUsersWithDifferentOrgInRequest_thenScopeOverriddenWithCallerOrg() {
             UserQueryRequest request = new UserQueryRequest();
             request.setOrganizationId(
                     TestConstants.OTHER_ORG_ID); // attacker tries to see other org
@@ -267,9 +273,9 @@ class UserServiceTest {
                             .build();
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.of(user));
             assertThatThrownBy(
-                            () ->
-                                    userService.deleteEmployee(
-                                            TestConstants.USER_ID, TestConstants.ORG_ID))
+                    () ->
+                            userService.deleteEmployee(
+                                    TestConstants.USER_ID, TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
             then(userRepository).should(never()).save(any());
         }
@@ -280,9 +286,9 @@ class UserServiceTest {
             User user = UserTestBuilder.aUser().withId().build(); // no organizationId
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.of(user));
             assertThatThrownBy(
-                            () ->
-                                    userService.deleteEmployee(
-                                            TestConstants.USER_ID, TestConstants.ORG_ID))
+                    () ->
+                            userService.deleteEmployee(
+                                    TestConstants.USER_ID, TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
             then(userRepository).should(never()).save(any());
         }
@@ -292,9 +298,9 @@ class UserServiceTest {
         void givenNonExistentUser_whenDeleteEmployee_thenThrowEntityNotFoundException() {
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.empty());
             assertThatThrownBy(
-                            () ->
-                                    userService.deleteEmployee(
-                                            TestConstants.USER_ID, TestConstants.ORG_ID))
+                    () ->
+                            userService.deleteEmployee(
+                                    TestConstants.USER_ID, TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
         }
     }
@@ -339,11 +345,11 @@ class UserServiceTest {
                             .build();
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.of(user));
             assertThatThrownBy(
-                            () ->
-                                    userService.updateEmployee(
-                                            TestConstants.USER_ID,
-                                            new UpdateEmployeeRequest(Role.MANAGER),
-                                            TestConstants.ORG_ID))
+                    () ->
+                            userService.updateEmployee(
+                                    TestConstants.USER_ID,
+                                    new UpdateEmployeeRequest(Role.MANAGER),
+                                    TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
             then(userRepository).should(never()).save(any());
         }
@@ -354,11 +360,11 @@ class UserServiceTest {
             User user = UserTestBuilder.aUser().withId().build();
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.of(user));
             assertThatThrownBy(
-                            () ->
-                                    userService.updateEmployee(
-                                            TestConstants.USER_ID,
-                                            new UpdateEmployeeRequest(Role.MANAGER),
-                                            TestConstants.ORG_ID))
+                    () ->
+                            userService.updateEmployee(
+                                    TestConstants.USER_ID,
+                                    new UpdateEmployeeRequest(Role.MANAGER),
+                                    TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
         }
     }
@@ -390,9 +396,9 @@ class UserServiceTest {
                             .build();
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.of(user));
             assertThatThrownBy(
-                            () ->
-                                    userService.resendVerificationForEmployee(
-                                            TestConstants.USER_ID, TestConstants.ORG_ID))
+                    () ->
+                            userService.resendVerificationForEmployee(
+                                    TestConstants.USER_ID, TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
             then(userVerificationService).shouldHaveNoInteractions();
         }
@@ -402,9 +408,9 @@ class UserServiceTest {
         void givenNonExistentUser_whenResendVerification_thenThrowEntityNotFoundException() {
             given(userRepository.findById(TestConstants.USER_ID)).willReturn(Optional.empty());
             assertThatThrownBy(
-                            () ->
-                                    userService.resendVerificationForEmployee(
-                                            TestConstants.USER_ID, TestConstants.ORG_ID))
+                    () ->
+                            userService.resendVerificationForEmployee(
+                                    TestConstants.USER_ID, TestConstants.ORG_ID))
                     .isInstanceOf(EntityNotFoundException.class);
             then(userVerificationService).shouldHaveNoInteractions();
         }

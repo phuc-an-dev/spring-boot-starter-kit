@@ -19,12 +19,16 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "app")
 @Validated
 public class AppProperties {
-    @NotBlank String jwtSecretKey;
+    @NotBlank
+    String jwtSecretKey;
     int accessTokenExpiresIn;
     int refreshTokenExpiresIn;
     int cookieExpiresIn;
-    @NotBlank String cookieDomain;
-    @NotEmpty String[] allowedOrigins;
-    @NotBlank String clientUrl;
+    @NotBlank
+    String cookieDomain;
+    @NotEmpty
+    String[] allowedOrigins;
+    @NotBlank
+    String clientUrl;
     String adminEmail;
 }

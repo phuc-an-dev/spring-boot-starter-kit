@@ -1,11 +1,7 @@
 package com.example.authenticationservice.user;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.testdata.entity.UserTestBuilder;
-import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -16,13 +12,20 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 @DataJpaTest
 @EnableJpaAuditing
 @ActiveProfiles("test")
 @DisplayName("UserRepository Tests")
 class UserRepositoryTest {
-    @Autowired private TestEntityManager entityManager;
-    @Autowired private UserRepository userRepository;
+    @Autowired
+    private TestEntityManager entityManager;
+    @Autowired
+    private UserRepository userRepository;
     private User testUser;
 
     @BeforeEach

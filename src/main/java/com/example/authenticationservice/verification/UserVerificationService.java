@@ -6,13 +6,14 @@ import com.example.authenticationservice.global.exception.EntityNotFoundExceptio
 import com.example.authenticationservice.user.User;
 import com.example.authenticationservice.user.UserRepository;
 import com.example.authenticationservice.verification.dto.ConfirmVerifiedCodeRequest;
-import java.security.SecureRandom;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
+
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Service
 @RequiredArgsConstructor

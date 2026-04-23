@@ -1,12 +1,13 @@
 package com.example.authenticationservice.global.response;
 
-import java.util.List;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Data
 @Builder

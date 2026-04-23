@@ -1,18 +1,10 @@
 package com.example.authenticationservice.subregion;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.BDDMockito.given;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import com.example.authenticationservice.global.response.PageResponse;
 import com.example.authenticationservice.subregion.dto.SubRegionQueryRequest;
 import com.example.authenticationservice.subregion.dto.SubRegionRequest;
 import com.example.authenticationservice.subregion.dto.SubRegionResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,13 +14,25 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.BDDMockito.given;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 @WebMvcTest(SubRegionController.class)
 @AutoConfigureMockMvc(addFilters = false)
 @DisplayName("SubRegionController Tests")
 class SubRegionControllerTest {
-    @Autowired private MockMvc mockMvc;
-    @MockBean private SubRegionService subRegionService;
-    @Autowired private ObjectMapper objectMapper;
+    @Autowired
+    private MockMvc mockMvc;
+    @MockBean
+    private SubRegionService subRegionService;
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Test
     @DisplayName("POST /api/v1/sub-regions - Should create sub-region")

@@ -19,7 +19,11 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "app.admin")
 @Validated
 public class AdminProperties {
-    @NotBlank @Email String email;
-    @NotBlank String password;
-    @NotBlank String organizationId;
+    @NotBlank
+    @Email
+    String email;
+    @NotBlank
+    String password;
+    @NotBlank
+    String organizationId;
 }

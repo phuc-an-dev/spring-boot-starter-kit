@@ -29,5 +29,6 @@ public class SubRegion extends BaseEntity {
     @JoinColumn(name = "region_id", nullable = false)
     Region region;
 
-    @Builder.Default Boolean isDeleted = false;
+    @Builder.Default
+    Boolean isDeleted = false;
 }

@@ -1,12 +1,8 @@
 package com.example.authenticationservice.user;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.testdata.entity.UserTestBuilder;
 import com.example.authenticationservice.user.dto.filter.UserQueryRequest;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,6 +13,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 @DataJpaTest
 @EnableJpaAuditing
 @ActiveProfiles("test")
@@ -24,8 +25,10 @@ import org.springframework.test.context.ActiveProfiles;
 class UserFilterRepositoryTest {
     private static final DateTimeFormatter FORMATTER =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-    @Autowired private TestEntityManager entityManager;
-    @Autowired private UserRepository userRepository;
+    @Autowired
+    private TestEntityManager entityManager;
+    @Autowired
+    private UserRepository userRepository;
 
     @BeforeEach
     void setUp() {

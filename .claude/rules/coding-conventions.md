@@ -89,7 +89,13 @@ Map<String, SubRegionGroup> subRegionGroupMap = ...
 ```
 
 **Bad:**
-
 ```java
 Map<String, List<SubRegionResponse>> subRegionListByRegionIdMap = ...
 ```
+
+## 6. Post-Processing Requirement
+- **Mandatory:** After any code modification, the following steps MUST be executed in order:
+    1. Run `python3 cleanup.py` to remove all blank lines.
+    2. Run `./mvnw spotless:apply` to ensure 4-space indentation (IntelliJ style) and clean imports.
+- **Goal:** Ensure every commit is perfectly formatted and strictly follows the "No Blank Lines" policy.
+

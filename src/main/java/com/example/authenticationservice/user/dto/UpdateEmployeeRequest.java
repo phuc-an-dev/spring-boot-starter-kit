@@ -13,5 +13,6 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UpdateEmployeeRequest {
-    @NotNull(message = "Role is required") Role role;
+    @NotNull(message = "Role is required")
+    Role role;
 }

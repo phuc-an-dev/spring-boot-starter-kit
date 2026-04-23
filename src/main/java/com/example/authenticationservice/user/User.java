@@ -29,8 +29,10 @@ public class User extends BaseEntity {
     String email;
 
     String password;
-    @Builder.Default Boolean isVerified = false;
-    @Builder.Default Boolean isDeleted = false;
+    @Builder.Default
+    Boolean isVerified = false;
+    @Builder.Default
+    Boolean isDeleted = false;
 
     @Enumerated(EnumType.STRING)
     @Builder.Default

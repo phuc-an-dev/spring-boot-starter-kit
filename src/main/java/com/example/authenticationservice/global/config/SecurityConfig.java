@@ -1,8 +1,6 @@
 package com.example.authenticationservice.global.config;
 
 import com.example.authenticationservice.global.properties.AppProperties;
-import java.util.Arrays;
-import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,6 +19,9 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
+import java.util.List;
+
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -28,12 +29,12 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableMethodSecurity
 public class SecurityConfig {
     static final String[] PUBLIC_ENDPOINTS = {
-        "/api/v1/auths/*",
-        "/actuator/health",
-        "/actuator/info",
-        "/v3/api-docs/**",
-        "/swagger-ui/**",
-        "/swagger-ui.html"
+            "/api/v1/auths/*",
+            "/actuator/health",
+            "/actuator/info",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
     };
     CustomJwtDecoder jwtDecoder;
     AppProperties appProperties;

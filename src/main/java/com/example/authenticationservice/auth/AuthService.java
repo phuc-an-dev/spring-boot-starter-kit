@@ -17,7 +17,6 @@ import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.user.dto.UserResponse;
 import com.example.authenticationservice.verification.UserVerificationService;
 import com.nimbusds.jwt.JWTClaimsSet;
-import java.util.Date;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -26,6 +25,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Date;
 
 @Service
 @RequiredArgsConstructor

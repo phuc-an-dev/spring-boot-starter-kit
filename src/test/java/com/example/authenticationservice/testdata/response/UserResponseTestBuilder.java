@@ -4,6 +4,7 @@ import com.example.authenticationservice.global.enums.Permission;
 import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.testdata.constant.TestConstants;
 import com.example.authenticationservice.user.dto.UserResponse;
+
 import java.util.Set;
 
 public class UserResponseTestBuilder {

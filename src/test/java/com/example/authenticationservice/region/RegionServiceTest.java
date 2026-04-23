@@ -1,18 +1,10 @@
 package com.example.authenticationservice.region;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.BDDMockito.then;
-
 import com.example.authenticationservice.global.exception.EntityNotFoundException;
 import com.example.authenticationservice.global.response.PageResponse;
 import com.example.authenticationservice.region.dto.RegionQueryRequest;
 import com.example.authenticationservice.region.dto.RegionRequest;
 import com.example.authenticationservice.region.dto.RegionResponse;
-import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -25,12 +17,24 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.then;
+
 @ExtendWith(MockitoExtension.class)
 @DisplayName("RegionService Tests")
 class RegionServiceTest {
-    @Mock private RegionRepository regionRepository;
-    @Mock private RegionMapper regionMapper;
-    @InjectMocks private RegionService regionService;
+    @Mock
+    private RegionRepository regionRepository;
+    @Mock
+    private RegionMapper regionMapper;
+    @InjectMocks
+    private RegionService regionService;
 
     @Nested
     @DisplayName("create() Tests")

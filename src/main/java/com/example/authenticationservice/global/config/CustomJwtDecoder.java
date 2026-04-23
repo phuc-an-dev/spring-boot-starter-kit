@@ -4,7 +4,6 @@ import com.example.authenticationservice.global.properties.AppProperties;
 import com.example.authenticationservice.token.TokenRevocationService;
 import com.example.authenticationservice.token.TokenService;
 import jakarta.annotation.PostConstruct;
-import javax.crypto.spec.SecretKeySpec;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -14,6 +13,8 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.stereotype.Component;
+
+import javax.crypto.spec.SecretKeySpec;
 
 @Component
 @RequiredArgsConstructor

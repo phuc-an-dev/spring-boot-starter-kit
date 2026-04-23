@@ -19,8 +19,12 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "spring.mail")
 @Validated
 public class MailProperties {
-    @NotBlank String host;
-    @Positive int port;
-    @NotBlank String username;
-    @NotBlank String password;
+    @NotBlank
+    String host;
+    @Positive
+    int port;
+    @NotBlank
+    String username;
+    @NotBlank
+    String password;
 }
