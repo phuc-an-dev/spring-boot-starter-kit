@@ -19,29 +19,30 @@ import org.springframework.util.StringUtils;
 @EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RegionQueryRequest extends BaseQueryRequest<Region> {
-  String name = "";
-  Set<Include> includeSet = new HashSet<>();
+    String name = "";
+    Set<Include> includeSet = new HashSet<>();
 
-  @Override
-  public Specification<Region> build() {
-    return (root, cq, cb) -> {
-      List<Predicate> predicateList = new ArrayList<>();
-      if (StringUtils.hasText(this.name)) {
-        predicateList.add(cb.like(cb.lower(root.get("name")), "%" + this.name.toLowerCase() + "%"));
-      }
-      Instant from = getFromInstant();
-      Instant to = getToInstant();
-      if (from != null) {
-        predicateList.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
-      }
-      if (to != null) {
-        predicateList.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
-      }
-      return cb.and(predicateList.toArray(new Predicate[0]));
-    };
-  }
+    @Override
+    public Specification<Region> build() {
+        return (root, cq, cb) -> {
+            List<Predicate> predicateList = new ArrayList<>();
+            if (StringUtils.hasText(this.name)) {
+                predicateList.add(
+                        cb.like(cb.lower(root.get("name")), "%" + this.name.toLowerCase() + "%"));
+            }
+            Instant from = getFromInstant();
+            Instant to = getToInstant();
+            if (from != null) {
+                predicateList.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
+            }
+            if (to != null) {
+                predicateList.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
+            }
+            return cb.and(predicateList.toArray(new Predicate[0]));
+        };
+    }
 
-  public enum Include {
-    SUB_REGIONS
-  }
+    public enum Include {
+        SUB_REGIONS
+    }
 }

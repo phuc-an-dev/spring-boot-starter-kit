@@ -15,20 +15,20 @@ import org.springframework.stereotype.Service;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Slf4j
 public class MailService {
-  MailProperties mailProperties;
-  MailSender mailSender;
+    MailProperties mailProperties;
+    MailSender mailSender;
 
-  @Async("mailExecutor")
-  public void sendVerifyCode(String email, String code) {
-    try {
-      SimpleMailMessage message = new SimpleMailMessage();
-      message.setFrom(mailProperties.getUsername());
-      message.setTo(email);
-      message.setSubject("Verify Code");
-      message.setText(code);
-      mailSender.send(message);
-    } catch (Exception e) {
-      log.error("Failed to send verification email to {}: {}", email, e.getMessage());
+    @Async("mailExecutor")
+    public void sendVerifyCode(String email, String code) {
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(mailProperties.getUsername());
+            message.setTo(email);
+            message.setSubject("Verify Code");
+            message.setText(code);
+            mailSender.send(message);
+        } catch (Exception e) {
+            log.error("Failed to send verification email to {}: {}", email, e.getMessage());
+        }
     }
-  }
 }

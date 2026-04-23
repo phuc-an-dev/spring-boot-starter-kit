@@ -12,9 +12,9 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RegionResponse {
-  String id;
-  String name;
-  List<SubRegionResponse> subRegionList;
-  Instant createdAt;
-  Instant updatedAt;
+    String id;
+    String name;
+    List<SubRegionResponse> subRegionList;
+    Instant createdAt;
+    Instant updatedAt;
 }

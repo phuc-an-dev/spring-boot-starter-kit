@@ -201,7 +201,7 @@
                         <removeUnusedImports/>
                         <googleJavaFormat>
                             <version>1.22.0</version>
-                            <style>GOOGLE</style>
+                            <style>AOSP</style>
                         </googleJavaFormat>
                         <formatAnnotations/>
                     </java>

@@ -15,10 +15,10 @@ import lombok.experimental.SuperBuilder;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public class ApiResponse {
-  String message;
-  boolean success;
+    String message;
+    boolean success;
 
-  public ApiResponse(String message) {
-    this.message = message;
-  }
+    public ApiResponse(String message) {
+        this.message = message;
+    }
 }

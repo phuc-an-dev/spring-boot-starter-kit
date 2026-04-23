@@ -11,21 +11,21 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
-  @Override
-  public void commence(
-      HttpServletRequest request,
-      HttpServletResponse response,
-      AuthenticationException authException)
-      throws IOException {
-    ErrorApiResponse<?> errorResponse =
-        ErrorApiResponse.builder()
-            .errorCode(ErrorCode.UNAUTHORIZED.getCode())
-            .message(ErrorCode.UNAUTHORIZED.getMessage())
-            .success(false)
-            .build();
-    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-    response.getWriter().write(new ObjectMapper().writeValueAsString(errorResponse));
-    response.flushBuffer();
-  }
+    @Override
+    public void commence(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AuthenticationException authException)
+            throws IOException {
+        ErrorApiResponse<?> errorResponse =
+                ErrorApiResponse.builder()
+                        .errorCode(ErrorCode.UNAUTHORIZED.getCode())
+                        .message(ErrorCode.UNAUTHORIZED.getMessage())
+                        .success(false)
+                        .build();
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.getWriter().write(new ObjectMapper().writeValueAsString(errorResponse));
+        response.flushBuffer();
+    }
 }

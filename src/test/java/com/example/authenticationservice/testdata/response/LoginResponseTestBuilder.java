@@ -4,14 +4,14 @@ import com.example.authenticationservice.auth.dto.LoginResponse;
 import com.example.authenticationservice.testdata.constant.TestConstants;
 
 public class LoginResponseTestBuilder {
-  private boolean authenticated = true;
-  private String token = TestConstants.ACCESS_TOKEN;
+    private final boolean authenticated = true;
+    private final String token = TestConstants.ACCESS_TOKEN;
 
-  public static LoginResponseTestBuilder aValidLoginResponse() {
-    return new LoginResponseTestBuilder();
-  }
+    public static LoginResponseTestBuilder aValidLoginResponse() {
+        return new LoginResponseTestBuilder();
+    }
 
-  public LoginResponse build() {
-    return LoginResponse.builder().authenticated(authenticated).token(token).build();
-  }
+    public LoginResponse build() {
+        return LoginResponse.builder().authenticated(authenticated).token(token).build();
+    }
 }

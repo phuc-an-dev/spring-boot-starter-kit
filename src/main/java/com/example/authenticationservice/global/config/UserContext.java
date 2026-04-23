@@ -7,8 +7,8 @@ import lombok.Getter;
 @Getter
 @Builder
 public class UserContext {
-  private final String userId;
-  private final String email;
-  private final String orgId;
-  private final Role role;
+    private final String userId;
+    private final String email;
+    private final String orgId;
+    private final Role role;
 }

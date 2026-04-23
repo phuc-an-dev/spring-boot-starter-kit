@@ -20,15 +20,15 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
-  @CreatedDate
-  @Column(nullable = false, updatable = false)
-  Instant createdAt;
+    @CreatedDate
+    @Column(nullable = false, updatable = false)
+    Instant createdAt;
 
-  @LastModifiedDate Instant updatedAt;
+    @LastModifiedDate Instant updatedAt;
 
-  @CreatedBy
-  @Column(updatable = false)
-  String createdBy;
+    @CreatedBy
+    @Column(updatable = false)
+    String createdBy;
 
-  @LastModifiedBy String modifiedBy;
+    @LastModifiedBy String modifiedBy;
 }

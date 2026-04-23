@@ -6,4 +6,4 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface RegionRepository
-    extends JpaRepository<Region, String>, JpaSpecificationExecutor<Region> {}
+        extends JpaRepository<Region, String>, JpaSpecificationExecutor<Region> {}

@@ -13,7 +13,7 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ResendVerifyCodeRequest {
-  @NotBlank(message = "Email must not be blank")
-  @Email(message = "Email is not valid")
-  String email;
+    @NotBlank(message = "Email must not be blank")
+    @Email(message = "Email is not valid")
+    String email;
 }

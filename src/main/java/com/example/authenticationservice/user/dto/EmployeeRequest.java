@@ -13,7 +13,7 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EmployeeRequest {
-  @NotBlank(message = "Email is required")
-  @Email(message = "Invalid email format")
-  String email;
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email format")
+    String email;
 }

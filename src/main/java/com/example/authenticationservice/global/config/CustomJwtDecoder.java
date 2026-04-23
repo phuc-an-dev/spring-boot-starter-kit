@@ -19,29 +19,31 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CustomJwtDecoder implements JwtDecoder {
-  final AppProperties appProperties;
-  final TokenService tokenService;
-  final TokenRevocationService tokenRevocationService;
-  NimbusJwtDecoder jwtDecoder;
+    final AppProperties appProperties;
+    final TokenService tokenService;
+    final TokenRevocationService tokenRevocationService;
+    NimbusJwtDecoder jwtDecoder;
 
-  @PostConstruct
-  public void init() {
-    byte[] key = appProperties.getJwtSecretKey().getBytes();
-    SecretKeySpec secretKeySpec = new SecretKeySpec(key, "RAW");
-    this.jwtDecoder =
-        NimbusJwtDecoder.withSecretKey(secretKeySpec).macAlgorithm(MacAlgorithm.HS256).build();
-  }
+    @PostConstruct
+    public void init() {
+        byte[] key = appProperties.getJwtSecretKey().getBytes();
+        SecretKeySpec secretKeySpec = new SecretKeySpec(key, "RAW");
+        this.jwtDecoder =
+                NimbusJwtDecoder.withSecretKey(secretKeySpec)
+                        .macAlgorithm(MacAlgorithm.HS256)
+                        .build();
+    }
 
-  @Override
-  public Jwt decode(String token) throws JwtException {
-    if (!tokenService.introspect(token)) {
-      throw new JwtException("Invalid token");
+    @Override
+    public Jwt decode(String token) throws JwtException {
+        if (!tokenService.introspect(token)) {
+            throw new JwtException("Invalid token");
+        }
+        Jwt jwt = jwtDecoder.decode(token);
+        String jti = jwt.getId();
+        if (jti != null && tokenRevocationService.isRevoked(jti)) {
+            throw new JwtException("Token has been revoked");
+        }
+        return jwt;
     }
-    Jwt jwt = jwtDecoder.decode(token);
-    String jti = jwt.getId();
-    if (jti != null && tokenRevocationService.isRevoked(jti)) {
-      throw new JwtException("Token has been revoked");
-    }
-    return jwt;
-  }
 }

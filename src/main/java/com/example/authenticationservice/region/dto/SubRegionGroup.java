@@ -2,7 +2,10 @@ package com.example.authenticationservice.region.dto;
 
 import com.example.authenticationservice.subregion.dto.SubRegionResponse;
 import java.util.List;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 @Data
@@ -10,5 +13,5 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor(staticName = "of")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SubRegionGroup {
-  List<SubRegionResponse> subRegionList;
+    List<SubRegionResponse> subRegionList;
 }

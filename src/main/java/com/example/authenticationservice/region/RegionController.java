@@ -19,36 +19,36 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RegionController {
-  RegionService regionService;
+    RegionService regionService;
 
-  @PostMapping
-  ResponseEntity<?> create(@RequestBody @Valid RegionRequest request) {
-    RegionResponse response = regionService.create(request);
-    return ResponseEntity.ok(new SuccessApiResponse<>("Region created successfully", response));
-  }
+    @PostMapping
+    ResponseEntity<?> create(@RequestBody @Valid RegionRequest request) {
+        RegionResponse response = regionService.create(request);
+        return ResponseEntity.ok(new SuccessApiResponse<>("Region created successfully", response));
+    }
 
-  @GetMapping("/{id}")
-  ResponseEntity<?> getById(
-      @PathVariable String id, @RequestParam(required = false) Set<Include> includeSet) {
-    RegionResponse response = regionService.getById(id, includeSet);
-    return ResponseEntity.ok(new SuccessApiResponse<>(response));
-  }
+    @GetMapping("/{id}")
+    ResponseEntity<?> getById(
+            @PathVariable String id, @RequestParam(required = false) Set<Include> includeSet) {
+        RegionResponse response = regionService.getById(id, includeSet);
+        return ResponseEntity.ok(new SuccessApiResponse<>(response));
+    }
 
-  @GetMapping
-  ResponseEntity<?> getAll(RegionQueryRequest request) {
-    PageResponse<RegionResponse> response = regionService.getAll(request);
-    return ResponseEntity.ok(new SuccessApiResponse<>(response));
-  }
+    @GetMapping
+    ResponseEntity<?> getAll(RegionQueryRequest request) {
+        PageResponse<RegionResponse> response = regionService.getAll(request);
+        return ResponseEntity.ok(new SuccessApiResponse<>(response));
+    }
 
-  @PutMapping("/{id}")
-  ResponseEntity<?> update(@PathVariable String id, @RequestBody @Valid RegionRequest request) {
-    RegionResponse response = regionService.update(id, request);
-    return ResponseEntity.ok(new SuccessApiResponse<>("Region updated successfully", response));
-  }
+    @PutMapping("/{id}")
+    ResponseEntity<?> update(@PathVariable String id, @RequestBody @Valid RegionRequest request) {
+        RegionResponse response = regionService.update(id, request);
+        return ResponseEntity.ok(new SuccessApiResponse<>("Region updated successfully", response));
+    }
 
-  @DeleteMapping("/{id}")
-  ResponseEntity<?> delete(@PathVariable String id) {
-    regionService.delete(id);
-    return ResponseEntity.ok(new SuccessApiResponse<>("Region deleted successfully"));
-  }
+    @DeleteMapping("/{id}")
+    ResponseEntity<?> delete(@PathVariable String id) {
+        regionService.delete(id);
+        return ResponseEntity.ok(new SuccessApiResponse<>("Region deleted successfully"));
+    }
 }

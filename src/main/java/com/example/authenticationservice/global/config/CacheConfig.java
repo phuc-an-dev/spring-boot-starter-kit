@@ -11,11 +11,11 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @EnableCaching
 public class CacheConfig {
-  @Bean
-  public CacheManager cacheManager() {
-    CaffeineCacheManager manager = new CaffeineCacheManager("revokedTokens");
-    manager.setCaffeine(
-        Caffeine.newBuilder().expireAfterWrite(5, TimeUnit.MINUTES).maximumSize(10_000));
-    return manager;
-  }
+    @Bean
+    public CacheManager cacheManager() {
+        CaffeineCacheManager manager = new CaffeineCacheManager("revokedTokens");
+        manager.setCaffeine(
+                Caffeine.newBuilder().expireAfterWrite(5, TimeUnit.MINUTES).maximumSize(10_000));
+        return manager;
+    }
 }

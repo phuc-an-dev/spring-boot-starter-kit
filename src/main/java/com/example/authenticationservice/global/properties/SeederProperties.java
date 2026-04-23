@@ -11,20 +11,20 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "seeder")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SeederProperties {
-  Manager manager;
-  User user;
+    Manager manager;
+    User user;
 
-  @Getter
-  @Setter
-  @FieldDefaults(level = AccessLevel.PRIVATE)
-  public static class Manager {
-    String password;
-  }
+    @Getter
+    @Setter
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    public static class Manager {
+        String password;
+    }
 
-  @Getter
-  @Setter
-  @FieldDefaults(level = AccessLevel.PRIVATE)
-  public static class User {
-    String password;
-  }
+    @Getter
+    @Setter
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    public static class User {
+        String password;
+    }
 }

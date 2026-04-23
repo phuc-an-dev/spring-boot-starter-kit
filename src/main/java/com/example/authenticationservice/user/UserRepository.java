@@ -11,25 +11,25 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface UserRepository
-    extends JpaRepository<User, String>, JpaSpecificationExecutor<User> {
-  @Override
-  @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
-  List<User> findAll();
+        extends JpaRepository<User, String>, JpaSpecificationExecutor<User> {
+    @Override
+    @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
+    List<User> findAll();
 
-  @Override
-  @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
-  Page<User> findAll(@NonNull Pageable pageable);
+    @Override
+    @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
+    Page<User> findAll(@NonNull Pageable pageable);
 
-  @Override
-  @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
-  Page<User> findAll(Specification<User> spec, @NonNull Pageable pageable);
+    @Override
+    @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
+    Page<User> findAll(Specification<User> spec, @NonNull Pageable pageable);
 
-  @Override
-  @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
-  Optional<User> findById(@NonNull String id);
+    @Override
+    @NonNull @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
+    Optional<User> findById(@NonNull String id);
 
-  @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
-  Optional<User> findByEmail(String username);
+    @EntityGraph(value = "User.roles.permissions", type = EntityGraph.EntityGraphType.FETCH)
+    Optional<User> findByEmail(String username);
 
-  Boolean existsByEmail(String email);
+    Boolean existsByEmail(String email);
 }

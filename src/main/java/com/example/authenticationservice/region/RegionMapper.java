@@ -9,13 +9,13 @@ import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface RegionMapper {
-  @Mapping(target = "id", ignore = true)
-  @Mapping(target = "isDeleted", ignore = true)
-  Region toRegion(RegionRequest request);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "isDeleted", ignore = true)
+    Region toRegion(RegionRequest request);
 
-  RegionResponse toRegionResponse(Region region);
+    RegionResponse toRegionResponse(Region region);
 
-  @Mapping(target = "id", ignore = true)
-  @Mapping(target = "isDeleted", ignore = true)
-  void updateRegion(@MappingTarget Region region, RegionRequest request);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "isDeleted", ignore = true)
+    void updateRegion(@MappingTarget Region region, RegionRequest request);
 }

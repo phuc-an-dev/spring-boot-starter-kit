@@ -18,16 +18,16 @@ import org.hibernate.annotations.SQLRestriction;
 @SQLRestriction("is_deleted = false")
 @NamedEntityGraph(name = "SubRegion.detail", attributeNodes = @NamedAttributeNode("region"))
 public class SubRegion extends BaseEntity {
-  @Id
-  @GeneratedValue(strategy = GenerationType.UUID)
-  String id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    String id;
 
-  @Column(nullable = false)
-  String name;
+    @Column(nullable = false)
+    String name;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "region_id", nullable = false)
-  Region region;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "region_id", nullable = false)
+    Region region;
 
-  @Builder.Default Boolean isDeleted = false;
+    @Builder.Default Boolean isDeleted = false;
 }

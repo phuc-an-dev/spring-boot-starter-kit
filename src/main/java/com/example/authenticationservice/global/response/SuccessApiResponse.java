@@ -11,19 +11,19 @@ import lombok.experimental.SuperBuilder;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SuccessApiResponse<T> extends ApiResponse {
-  T data;
+    T data;
 
-  public SuccessApiResponse() {
-    super("Success", true);
-  }
+    public SuccessApiResponse() {
+        super("Success", true);
+    }
 
-  public SuccessApiResponse(T data) {
-    super("Success", true);
-    this.data = data;
-  }
+    public SuccessApiResponse(T data) {
+        super("Success", true);
+        this.data = data;
+    }
 
-  public SuccessApiResponse(String message, T data) {
-    super(message, true);
-    this.data = data;
-  }
+    public SuccessApiResponse(String message, T data) {
+        super(message, true);
+        this.data = data;
+    }
 }

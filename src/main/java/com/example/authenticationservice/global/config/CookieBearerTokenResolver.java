@@ -13,18 +13,18 @@ import org.springframework.util.StringUtils;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CookieBearerTokenResolver implements BearerTokenResolver {
-  CookieService cookieService;
+    CookieService cookieService;
 
-  @Override
-  public String resolve(HttpServletRequest request) {
-    String token = cookieService.getCookie(CookieService.ACCESS_TOKEN);
-    if (StringUtils.hasText(token)) {
-      return token;
+    @Override
+    public String resolve(HttpServletRequest request) {
+        String token = cookieService.getCookie(CookieService.ACCESS_TOKEN);
+        if (StringUtils.hasText(token)) {
+            return token;
+        }
+        String authorization = request.getHeader("Authorization");
+        if (StringUtils.hasText(authorization) && authorization.startsWith("Bearer ")) {
+            return authorization.substring(7);
+        }
+        return null;
     }
-    String authorization = request.getHeader("Authorization");
-    if (StringUtils.hasText(authorization) && authorization.startsWith("Bearer ")) {
-      return authorization.substring(7);
-    }
-    return null;
-  }
 }

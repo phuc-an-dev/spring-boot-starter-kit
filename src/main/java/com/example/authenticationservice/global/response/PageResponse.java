@@ -14,34 +14,35 @@ import org.springframework.data.domain.Pageable;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class PageResponse<T> {
-  int page;
-  int pageSize;
-  int totalPages;
-  long totalElements;
-  int numberOfElements;
-  boolean isFirst;
-  boolean isLast;
-  List<T> contentList;
+    int page;
+    int pageSize;
+    int totalPages;
+    long totalElements;
+    int numberOfElements;
+    boolean isFirst;
+    boolean isLast;
+    List<T> contentList;
 
-  public PageResponse(Page<T> pageData) {
-    this(pageData, pageData.getContent());
-  }
+    public PageResponse(Page<T> pageData) {
+        this(pageData, pageData.getContent());
+    }
 
-  public PageResponse(Page<?> pageData, List<T> contentList) {
-    Pageable pageable = pageData.getPageable();
-    this.page = pageable.getPageNumber();
-    this.pageSize = pageable.getPageSize();
-    this.totalPages = pageData.getTotalPages();
-    this.totalElements = (int) pageData.getTotalElements();
-    this.numberOfElements = pageData.getNumberOfElements();
-    this.isFirst = pageData.isFirst();
-    this.isLast = pageData.isLast();
-    this.contentList = contentList;
-  }
+    public PageResponse(Page<?> pageData, List<T> contentList) {
+        Pageable pageable = pageData.getPageable();
+        this.page = pageable.getPageNumber();
+        this.pageSize = pageable.getPageSize();
+        this.totalPages = pageData.getTotalPages();
+        this.totalElements = (int) pageData.getTotalElements();
+        this.numberOfElements = pageData.getNumberOfElements();
+        this.isFirst = pageData.isFirst();
+        this.isLast = pageData.isLast();
+        this.contentList = contentList;
+    }
 
-  public static <T, R> PageResponse<R> from(
-      Page<T> pageData, Function<? super T, ? extends R> mapper) {
-    List<R> mappedData = pageData.getContent().stream().map(mapper).collect(Collectors.toList());
-    return new PageResponse<>(pageData, mappedData);
-  }
+    public static <T, R> PageResponse<R> from(
+            Page<T> pageData, Function<? super T, ? extends R> mapper) {
+        List<R> mappedData =
+                pageData.getContent().stream().map(mapper).collect(Collectors.toList());
+        return new PageResponse<>(pageData, mappedData);
+    }
 }

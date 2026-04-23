@@ -5,11 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 @Entity
@@ -20,11 +16,11 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RevokedToken {
-  @Id String jti;
+    @Id String jti;
 
-  @Column(nullable = false)
-  Instant revokedAt;
+    @Column(nullable = false)
+    Instant revokedAt;
 
-  @Column(nullable = false)
-  Instant expiresAt;
+    @Column(nullable = false)
+    Instant expiresAt;
 }

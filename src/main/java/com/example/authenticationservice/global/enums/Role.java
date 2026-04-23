@@ -12,15 +12,15 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public enum Role {
-  USER(Set.of(USER_SELF_READ, USER_UPDATE)),
-  MANAGER(
-      Set.of(
-          USER_CREATE,
-          USER_READ,
-          USER_UPDATE,
-          USER_FILTER,
-          ORGANIZATION_ADD_USER,
-          ORGANIZATION_REMOVE_USER)),
-  ADMIN(Set.of(Permission.values()));
-  Set<Permission> permissionSet;
+    USER(Set.of(USER_SELF_READ, USER_UPDATE)),
+    MANAGER(
+            Set.of(
+                    USER_CREATE,
+                    USER_READ,
+                    USER_UPDATE,
+                    USER_FILTER,
+                    ORGANIZATION_ADD_USER,
+                    ORGANIZATION_REMOVE_USER)),
+    ADMIN(Set.of(Permission.values()));
+    Set<Permission> permissionSet;
 }

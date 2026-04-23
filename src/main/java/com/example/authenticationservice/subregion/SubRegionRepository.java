@@ -10,10 +10,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SubRegionRepository
-    extends JpaRepository<SubRegion, String>, JpaSpecificationExecutor<SubRegion> {
-  @Override
-  @EntityGraph(value = "SubRegion.detail")
-  Optional<SubRegion> findById(String id);
+        extends JpaRepository<SubRegion, String>, JpaSpecificationExecutor<SubRegion> {
+    @Override
+    @EntityGraph(value = "SubRegion.detail")
+    Optional<SubRegion> findById(String id);
 
-  List<SubRegion> findByRegionIdIn(Collection<String> regionIdCollection);
+    List<SubRegion> findByRegionIdIn(Collection<String> regionIdCollection);
 }

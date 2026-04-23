@@ -2,11 +2,7 @@ package com.example.authenticationservice.auth.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 @Data
@@ -15,10 +11,10 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LoginRequest {
-  @NotBlank(message = "Email is required")
-  @Email(message = "Invalid email")
-  String email;
+    @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email")
+    String email;
 
-  @NotBlank(message = "Password is required")
-  String password;
+    @NotBlank(message = "Password is required")
+    String password;
 }

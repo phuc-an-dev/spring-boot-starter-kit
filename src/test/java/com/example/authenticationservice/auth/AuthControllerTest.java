@@ -33,265 +33,268 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc(addFilters = false)
 @DisplayName("AuthController Test")
 public class AuthControllerTest {
-  @Autowired private MockMvc mockMvc;
-  @Autowired private ObjectMapper objectMapper;
-  @MockitoBean private AuthService authService;
-  @MockitoBean private UserVerificationService userVerificationService;
+    @Autowired private MockMvc mockMvc;
+    @Autowired private ObjectMapper objectMapper;
+    @MockitoBean private AuthService authService;
+    @MockitoBean private UserVerificationService userVerificationService;
 
-  @Nested
-  @DisplayName("POST /api/v1/auths/login")
-  class LoginTests {
-    @Test
-    @DisplayName("Should return 200 and LoginResponse when credentials are valid")
-    void givenValidCredential_whenLogin_thenReturn200AndResponse() throws Exception {
-      // Given
-      LoginRequest request = LoginRequestTestBuilder.aValidLoginRequest().build();
-      LoginResponse expectedResponse = LoginResponseTestBuilder.aValidLoginResponse().build();
-      given(authService.login(any(LoginRequest.class))).willReturn(expectedResponse);
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isOk())
-          .andExpect(jsonPath("$.success").value(true))
-          .andExpect(jsonPath("$.message").value("Success"))
-          .andExpect(jsonPath("$.data.authenticated").value(true))
-          .andExpect(jsonPath("$.data.token").exists());
-      then(authService).should().login(any(LoginRequest.class));
+    @Nested
+    @DisplayName("POST /api/v1/auths/login")
+    class LoginTests {
+        @Test
+        @DisplayName("Should return 200 and LoginResponse when credentials are valid")
+        void givenValidCredential_whenLogin_thenReturn200AndResponse() throws Exception {
+            // Given
+            LoginRequest request = LoginRequestTestBuilder.aValidLoginRequest().build();
+            LoginResponse expectedResponse = LoginResponseTestBuilder.aValidLoginResponse().build();
+            given(authService.login(any(LoginRequest.class))).willReturn(expectedResponse);
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.success").value(true))
+                    .andExpect(jsonPath("$.message").value("Success"))
+                    .andExpect(jsonPath("$.data.authenticated").value(true))
+                    .andExpect(jsonPath("$.data.token").exists());
+            then(authService).should().login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when email is blank")
+        void givenRequestWithBlankEmail_whenLogin_thenReturn400() throws Exception {
+            // Given
+            LoginRequest request =
+                    LoginRequest.builder().email("").password("ValidPassword123!").build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.message").value("Email is required"))
+                    .andExpect(jsonPath("$.errorCode").value(102))
+                    .andExpect(jsonPath("$.success").value(false));
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when email is null")
+        void givenRequestWithNullEmail_whenLogin_thenReturn400() throws Exception {
+            // Given
+            LoginRequest request =
+                    LoginRequest.builder().email(null).password("ValidPassword123!").build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when email format is invalid")
+        void givenInvalidEmail_whenLogin_thenReturn400() throws Exception {
+            // Given
+            LoginRequest request =
+                    LoginRequest.builder()
+                            .email("invalid-email")
+                            .password("ValidPassword123!")
+                            .build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when password is blank")
+        void givenRequestWithBlankPassword_whenLogin_thenReturn400() throws Exception {
+            // Given
+            LoginRequest request =
+                    LoginRequest.builder().email("user@example.com").password("").build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when password is null")
+        void givenRequestWithNullPassword_whenLogin_thenReturn400() throws Exception {
+            // Given
+            LoginRequest request =
+                    LoginRequest.builder().email("user@example.com").password(null).build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when request body is empty")
+        void givenRequestWithEmptyBody_whenLogin_thenReturn400() throws Exception {
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content("{}"))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
+
+        @Test
+        @DisplayName("Should return 400 when Content-Type is missing")
+        void shouldReturn400WhenContentTypeIsMissing() throws Exception {
+            // Given
+            LoginRequest request = LoginRequestTestBuilder.aValidLoginRequest().build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/login")
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).login(any(LoginRequest.class));
+        }
     }
 
-    @Test
-    @DisplayName("Should return 400 when email is blank")
-    void givenRequestWithBlankEmail_whenLogin_thenReturn400() throws Exception {
-      // Given
-      LoginRequest request = LoginRequest.builder().email("").password("ValidPassword123!").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest())
-          .andExpect(jsonPath("$.message").value("Email is required"))
-          .andExpect(jsonPath("$.errorCode").value(102))
-          .andExpect(jsonPath("$.success").value(false));
-      then(authService).should(never()).login(any(LoginRequest.class));
-    }
+    @Nested
+    @DisplayName("POST /api/v1/auths/register")
+    class RegisterTests {
+        @Test
+        @DisplayName("Should return 200 and UserResponse when registration is successful")
+        void givenValidRequest_whenRegister_thenReturn200AndResponse() throws Exception {
+            // Given
+            UserRequest request = UserRequestTestBuilder.aValidUserRequest().build();
+            UserResponse expectedResponse = UserResponseTestBuilder.aUserResponse().build();
+            given(authService.register(any(UserRequest.class))).willReturn(expectedResponse);
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.success").value(true))
+                    .andExpect(jsonPath("$.message").value("Success"))
+                    .andExpect(jsonPath("$.data.id").exists())
+                    .andExpect(jsonPath("$.data.email").exists())
+                    .andExpect(jsonPath("$.data.role").exists());
+            then(authService).should().register(any(UserRequest.class));
+        }
 
-    @Test
-    @DisplayName("Should return 400 when email is null")
-    void givenRequestWithNullEmail_whenLogin_thenReturn400() throws Exception {
-      // Given
-      LoginRequest request =
-          LoginRequest.builder().email(null).password("ValidPassword123!").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).login(any(LoginRequest.class));
-    }
+        @Test
+        @DisplayName("Should return 400 when email is blank")
+        void givenRequestWithBlankEmail_thenRegister_thenReturn400() throws Exception {
+            // Given
+            UserRequest request =
+                    UserRequest.builder().email("").password("ValidPassword123!").build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).register(any(UserRequest.class));
+        }
 
-    @Test
-    @DisplayName("Should return 400 when email format is invalid")
-    void givenInvalidEmail_whenLogin_thenReturn400() throws Exception {
-      // Given
-      LoginRequest request =
-          LoginRequest.builder().email("invalid-email").password("ValidPassword123!").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).login(any(LoginRequest.class));
-    }
+        @Test
+        @DisplayName("Should return 400 when email is null")
+        void shouldReturn400WhenEmailIsNull() throws Exception {
+            // Given
+            UserRequest request =
+                    UserRequest.builder().email(null).password("ValidPassword123!").build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).register(any(UserRequest.class));
+        }
 
-    @Test
-    @DisplayName("Should return 400 when password is blank")
-    void givenRequestWithBlankPassword_whenLogin_thenReturn400() throws Exception {
-      // Given
-      LoginRequest request = LoginRequest.builder().email("user@example.com").password("").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).login(any(LoginRequest.class));
-    }
+        @Test
+        @DisplayName("Should return 400 when email format is invalid")
+        void shouldReturn400WhenEmailFormatIsInvalid() throws Exception {
+            // Given
+            UserRequest request =
+                    UserRequest.builder()
+                            .email("not-an-email")
+                            .password("ValidPassword123!")
+                            .build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).register(any(UserRequest.class));
+        }
 
-    @Test
-    @DisplayName("Should return 400 when password is null")
-    void givenRequestWithNullPassword_whenLogin_thenReturn400() throws Exception {
-      // Given
-      LoginRequest request =
-          LoginRequest.builder().email("user@example.com").password(null).build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).login(any(LoginRequest.class));
-    }
+        @Test
+        @DisplayName("Should return 400 when password is blank")
+        void shouldReturn400WhenPasswordIsBlank() throws Exception {
+            // Given
+            UserRequest request =
+                    UserRequest.builder().email("user@example.com").password("").build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).register(any(UserRequest.class));
+        }
 
-    @Test
-    @DisplayName("Should return 400 when request body is empty")
-    void givenRequestWithEmptyBody_whenLogin_thenReturn400() throws Exception {
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/login").contentType(MediaType.APPLICATION_JSON).content("{}"))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).login(any(LoginRequest.class));
-    }
+        @Test
+        @DisplayName("Should return 400 when password is null")
+        void shouldReturn400WhenPasswordIsNull() throws Exception {
+            // Given
+            UserRequest request =
+                    UserRequest.builder().email("user@example.com").password(null).build();
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content(objectMapper.writeValueAsString(request)))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).register(any(UserRequest.class));
+        }
 
-    @Test
-    @DisplayName("Should return 400 when Content-Type is missing")
-    void shouldReturn400WhenContentTypeIsMissing() throws Exception {
-      // Given
-      LoginRequest request = LoginRequestTestBuilder.aValidLoginRequest().build();
-      // When & Then
-      mockMvc
-          .perform(post("/api/v1/auths/login").content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).login(any(LoginRequest.class));
+        @Test
+        @DisplayName("Should return 400 when request body is empty")
+        void shouldReturn400WhenRequestBodyIsEmpty() throws Exception {
+            // When & Then
+            mockMvc.perform(
+                            post("/api/v1/auths/register")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content("{}"))
+                    .andDo(print())
+                    .andExpect(status().isBadRequest());
+            then(authService).should(never()).register(any(UserRequest.class));
+        }
     }
-  }
-
-  @Nested
-  @DisplayName("POST /api/v1/auths/register")
-  class RegisterTests {
-    @Test
-    @DisplayName("Should return 200 and UserResponse when registration is successful")
-    void givenValidRequest_whenRegister_thenReturn200AndResponse() throws Exception {
-      // Given
-      UserRequest request = UserRequestTestBuilder.aValidUserRequest().build();
-      UserResponse expectedResponse = UserResponseTestBuilder.aUserResponse().build();
-      given(authService.register(any(UserRequest.class))).willReturn(expectedResponse);
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isOk())
-          .andExpect(jsonPath("$.success").value(true))
-          .andExpect(jsonPath("$.message").value("Success"))
-          .andExpect(jsonPath("$.data.id").exists())
-          .andExpect(jsonPath("$.data.email").exists())
-          .andExpect(jsonPath("$.data.role").exists());
-      then(authService).should().register(any(UserRequest.class));
-    }
-
-    @Test
-    @DisplayName("Should return 400 when email is blank")
-    void givenRequestWithBlankEmail_thenRegister_thenReturn400() throws Exception {
-      // Given
-      UserRequest request = UserRequest.builder().email("").password("ValidPassword123!").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).register(any(UserRequest.class));
-    }
-
-    @Test
-    @DisplayName("Should return 400 when email is null")
-    void shouldReturn400WhenEmailIsNull() throws Exception {
-      // Given
-      UserRequest request = UserRequest.builder().email(null).password("ValidPassword123!").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).register(any(UserRequest.class));
-    }
-
-    @Test
-    @DisplayName("Should return 400 when email format is invalid")
-    void shouldReturn400WhenEmailFormatIsInvalid() throws Exception {
-      // Given
-      UserRequest request =
-          UserRequest.builder().email("not-an-email").password("ValidPassword123!").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).register(any(UserRequest.class));
-    }
-
-    @Test
-    @DisplayName("Should return 400 when password is blank")
-    void shouldReturn400WhenPasswordIsBlank() throws Exception {
-      // Given
-      UserRequest request = UserRequest.builder().email("user@example.com").password("").build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).register(any(UserRequest.class));
-    }
-
-    @Test
-    @DisplayName("Should return 400 when password is null")
-    void shouldReturn400WhenPasswordIsNull() throws Exception {
-      // Given
-      UserRequest request = UserRequest.builder().email("user@example.com").password(null).build();
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register")
-                  .contentType(MediaType.APPLICATION_JSON)
-                  .content(objectMapper.writeValueAsString(request)))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).register(any(UserRequest.class));
-    }
-
-    @Test
-    @DisplayName("Should return 400 when request body is empty")
-    void shouldReturn400WhenRequestBodyIsEmpty() throws Exception {
-      // When & Then
-      mockMvc
-          .perform(
-              post("/api/v1/auths/register").contentType(MediaType.APPLICATION_JSON).content("{}"))
-          .andDo(print())
-          .andExpect(status().isBadRequest());
-      then(authService).should(never()).register(any(UserRequest.class));
-    }
-  }
 }

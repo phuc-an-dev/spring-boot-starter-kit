@@ -10,9 +10,9 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SubRegionRequest {
-  @NotBlank(message = "Sub-region name is required")
-  String name;
+    @NotBlank(message = "Sub-region name is required")
+    String name;
 
-  @NotBlank(message = "Region ID is required")
-  String regionId;
+    @NotBlank(message = "Region ID is required")
+    String regionId;
 }

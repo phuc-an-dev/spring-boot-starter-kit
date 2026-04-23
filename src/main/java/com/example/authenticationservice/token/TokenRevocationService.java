@@ -17,30 +17,34 @@ import org.springframework.transaction.annotation.Transactional;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Slf4j
 public class TokenRevocationService {
-  RevokedTokenRepository revokedTokenRepository;
+    RevokedTokenRepository revokedTokenRepository;
 
-  @Transactional
-  @CacheEvict(value = "revokedTokens", key = "#jti")
-  public void revoke(String jti, Instant expiresAt) {
-    if (revokedTokenRepository.existsById(jti)) return;
-    revokedTokenRepository.save(
-        RevokedToken.builder().jti(jti).revokedAt(Instant.now()).expiresAt(expiresAt).build());
-  }
+    @Transactional
+    @CacheEvict(value = "revokedTokens", key = "#jti")
+    public void revoke(String jti, Instant expiresAt) {
+        if (revokedTokenRepository.existsById(jti)) return;
+        revokedTokenRepository.save(
+                RevokedToken.builder()
+                        .jti(jti)
+                        .revokedAt(Instant.now())
+                        .expiresAt(expiresAt)
+                        .build());
+    }
 
-  @Cacheable(value = "revokedTokens", key = "#jti")
-  public boolean isRevoked(String jti) {
-    return revokedTokenRepository.existsByJtiAndExpiresAtAfter(jti, Instant.now());
-  }
+    @Cacheable(value = "revokedTokens", key = "#jti")
+    public boolean isRevoked(String jti) {
+        return revokedTokenRepository.existsByJtiAndExpiresAtAfter(jti, Instant.now());
+    }
 
-  @Scheduled(cron = "0 0 * * * *")
-  @SchedulerLock(
-      name = "cleanupExpiredRevokedTokens",
-      lockAtMostFor = "PT55M",
-      lockAtLeastFor = "PT30M")
-  @Transactional
-  @CacheEvict(value = "revokedTokens", allEntries = true)
-  public void cleanupExpired() {
-    log.info("Cleaning up expired revoked tokens");
-    revokedTokenRepository.deleteExpired(Instant.now());
-  }
+    @Scheduled(cron = "0 0 * * * *")
+    @SchedulerLock(
+            name = "cleanupExpiredRevokedTokens",
+            lockAtMostFor = "PT55M",
+            lockAtLeastFor = "PT30M")
+    @Transactional
+    @CacheEvict(value = "revokedTokens", allEntries = true)
+    public void cleanupExpired() {
+        log.info("Cleaning up expired revoked tokens");
+        revokedTokenRepository.deleteExpired(Instant.now());
+    }
 }

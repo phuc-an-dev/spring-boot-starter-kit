@@ -18,40 +18,43 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SubRegionController {
-  SubRegionService subRegionService;
+    SubRegionService subRegionService;
 
-  @PostMapping
-  @PreAuthorize("hasAuthority('sub_region:create')")
-  ResponseEntity<?> create(@RequestBody @Valid SubRegionRequest request) {
-    SubRegionResponse response = subRegionService.create(request);
-    return ResponseEntity.ok(new SuccessApiResponse<>("Sub-region created successfully", response));
-  }
+    @PostMapping
+    @PreAuthorize("hasAuthority('sub_region:create')")
+    ResponseEntity<?> create(@RequestBody @Valid SubRegionRequest request) {
+        SubRegionResponse response = subRegionService.create(request);
+        return ResponseEntity.ok(
+                new SuccessApiResponse<>("Sub-region created successfully", response));
+    }
 
-  @GetMapping("/{id}")
-  @PreAuthorize("hasAuthority('sub_region:read')")
-  ResponseEntity<?> getById(@PathVariable String id) {
-    SubRegionResponse response = subRegionService.getById(id);
-    return ResponseEntity.ok(new SuccessApiResponse<>(response));
-  }
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('sub_region:read')")
+    ResponseEntity<?> getById(@PathVariable String id) {
+        SubRegionResponse response = subRegionService.getById(id);
+        return ResponseEntity.ok(new SuccessApiResponse<>(response));
+    }
 
-  @GetMapping
-  @PreAuthorize("hasAuthority('sub_region:filter')")
-  ResponseEntity<?> getAll(SubRegionQueryRequest request) {
-    PageResponse<SubRegionResponse> response = subRegionService.getAll(request);
-    return ResponseEntity.ok(new SuccessApiResponse<>(response));
-  }
+    @GetMapping
+    @PreAuthorize("hasAuthority('sub_region:filter')")
+    ResponseEntity<?> getAll(SubRegionQueryRequest request) {
+        PageResponse<SubRegionResponse> response = subRegionService.getAll(request);
+        return ResponseEntity.ok(new SuccessApiResponse<>(response));
+    }
 
-  @PutMapping("/{id}")
-  @PreAuthorize("hasAuthority('sub_region:update')")
-  ResponseEntity<?> update(@PathVariable String id, @RequestBody @Valid SubRegionRequest request) {
-    SubRegionResponse response = subRegionService.update(id, request);
-    return ResponseEntity.ok(new SuccessApiResponse<>("Sub-region updated successfully", response));
-  }
+    @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('sub_region:update')")
+    ResponseEntity<?> update(
+            @PathVariable String id, @RequestBody @Valid SubRegionRequest request) {
+        SubRegionResponse response = subRegionService.update(id, request);
+        return ResponseEntity.ok(
+                new SuccessApiResponse<>("Sub-region updated successfully", response));
+    }
 
-  @DeleteMapping("/{id}")
-  @PreAuthorize("hasAuthority('sub_region:delete')")
-  ResponseEntity<?> delete(@PathVariable String id) {
-    subRegionService.delete(id);
-    return ResponseEntity.ok(new SuccessApiResponse<>("Sub-region deleted successfully"));
-  }
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('sub_region:delete')")
+    ResponseEntity<?> delete(@PathVariable String id) {
+        subRegionService.delete(id);
+        return ResponseEntity.ok(new SuccessApiResponse<>("Sub-region deleted successfully"));
+    }
 }

@@ -11,9 +11,9 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SubRegionResponse {
-  String id;
-  String name;
-  RegionResponse region;
-  Instant createdAt;
-  Instant updatedAt;
+    String id;
+    String name;
+    RegionResponse region;
+    Instant createdAt;
+    Instant updatedAt;
 }

@@ -14,8 +14,8 @@ import lombok.experimental.FieldDefaults;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserVerification {
-  @Id String email;
-  String verifiedCode;
-  Instant verificationExpiresAt;
-  Instant verificationSentAt;
+    @Id String email;
+    String verifiedCode;
+    Instant verificationExpiresAt;
+    Instant verificationSentAt;
 }

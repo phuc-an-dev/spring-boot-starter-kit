@@ -10,6 +10,6 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class RegionRequest {
-  @NotBlank(message = "Name is required")
-  String name;
+    @NotBlank(message = "Name is required")
+    String name;
 }

@@ -17,28 +17,29 @@ import org.springframework.util.StringUtils;
 @EqualsAndHashCode(callSuper = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SubRegionQueryRequest extends BaseQueryRequest<SubRegion> {
-  String name = "";
-  String regionId = "";
+    String name = "";
+    String regionId = "";
 
-  @Override
-  public Specification<SubRegion> build() {
-    return (root, cq, cb) -> {
-      List<Predicate> predicateList = new ArrayList<>();
-      if (StringUtils.hasText(this.name)) {
-        predicateList.add(cb.like(cb.lower(root.get("name")), "%" + this.name.toLowerCase() + "%"));
-      }
-      if (StringUtils.hasText(this.regionId)) {
-        predicateList.add(cb.equal(root.get("region").get("id"), this.regionId));
-      }
-      Instant from = getFromInstant();
-      Instant to = getToInstant();
-      if (from != null) {
-        predicateList.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
-      }
-      if (to != null) {
-        predicateList.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
-      }
-      return cb.and(predicateList.toArray(new Predicate[0]));
-    };
-  }
+    @Override
+    public Specification<SubRegion> build() {
+        return (root, cq, cb) -> {
+            List<Predicate> predicateList = new ArrayList<>();
+            if (StringUtils.hasText(this.name)) {
+                predicateList.add(
+                        cb.like(cb.lower(root.get("name")), "%" + this.name.toLowerCase() + "%"));
+            }
+            if (StringUtils.hasText(this.regionId)) {
+                predicateList.add(cb.equal(root.get("region").get("id"), this.regionId));
+            }
+            Instant from = getFromInstant();
+            Instant to = getToInstant();
+            if (from != null) {
+                predicateList.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
+            }
+            if (to != null) {
+                predicateList.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
+            }
+            return cb.and(predicateList.toArray(new Predicate[0]));
+        };
+    }
 }

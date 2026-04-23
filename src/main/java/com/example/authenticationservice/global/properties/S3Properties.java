@@ -19,10 +19,10 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "app.s3")
 @Validated
 public class S3Properties {
-  @NotBlank String bucketName;
-  @NotBlank String envPrefix; // local | dev | prod
-  String publicBaseUrl; // optional – only needed for public-ACL files
+    @NotBlank String bucketName;
+    @NotBlank String envPrefix; // local | dev | prod
+    String publicBaseUrl; // optional – only needed for public-ACL files
 
-  @Min(1)
-  int presignedUrlExpiryMinutes;
+    @Min(1)
+    int presignedUrlExpiryMinutes;
 }
