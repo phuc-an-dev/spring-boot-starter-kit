@@ -22,21 +22,24 @@ import java.time.format.DateTimeFormatter;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class BaseQueryRequest<T> {
+    private static final DateTimeFormatter DATE_FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     String page = "0";
     String pageSize = "10";
     String sort = "";
     String order = "";
     String isDeleted = "false";
-    /** Format: yyyy-MM-dd HH:mm:ss in the given timezone */
+    /**
+     * Format: yyyy-MM-dd HH:mm:ss in the given timezone
+     */
     String fromTime = "";
-    /** Format: yyyy-MM-dd HH:mm:ss in the given timezone */
+    /**
+     * Format: yyyy-MM-dd HH:mm:ss in the given timezone
+     */
     String toTime = "";
     TimezoneId timezone = TimezoneId.UTC;
     String organizationId = "";
     String employeeId = "";
-
-    private static final DateTimeFormatter DATE_FORMATTER =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public abstract Specification<T> build();
 

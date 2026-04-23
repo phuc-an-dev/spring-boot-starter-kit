@@ -23,14 +23,16 @@ public class ApplicationExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
-        Map<String, String> errors = new HashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
-        String firstMessage = errors.values().iterator().next();
+        Map<String, String> errorMap = new HashMap<>();
+        for (org.springframework.validation.FieldError error : ex.getBindingResult().getFieldErrors()) {
+            errorMap.put(error.getField(), error.getDefaultMessage());
+        }
+        String firstMessage = errorMap.values().iterator().next();
         log.error("Validation error: {}", firstMessage);
         ErrorApiResponse<?> response = ErrorApiResponse.<Map<String, String>>builder()
                 .errorCode(ErrorCode.VALIDATION_ERROR.getCode())
                 .message(firstMessage)
-                .errors(errors)
+                .errors(errorMap)
                 .success(false)
                 .build();
         return ResponseEntity.status(ErrorCode.VALIDATION_ERROR.getHttpStatus()).body(response);
@@ -60,17 +62,17 @@ public class ApplicationExceptionHandler {
 
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<?> handleConstraintViolation(ConstraintViolationException ex) {
-        Map<String, String> errors = new HashMap<>();
-        ex.getConstraintViolations().forEach(v -> {
-            String field = v.getPropertyPath().toString();
-            errors.put(field, v.getMessage());
-        });
-        String firstMessage = errors.values().iterator().next();
+        Map<String, String> errorMap = new HashMap<>();
+        for (jakarta.validation.ConstraintViolation<?> violation : ex.getConstraintViolations()) {
+            String field = violation.getPropertyPath().toString();
+            errorMap.put(field, violation.getMessage());
+        }
+        String firstMessage = errorMap.values().iterator().next();
         log.error("Constraint violation: {}", firstMessage);
         ErrorApiResponse<?> response = ErrorApiResponse.<Map<String, String>>builder()
                 .errorCode(ErrorCode.VALIDATION_ERROR.getCode())
                 .message(firstMessage)
-                .errors(errors)
+                .errors(errorMap)
                 .success(false)
                 .build();
         return ResponseEntity.status(ErrorCode.VALIDATION_ERROR.getHttpStatus()).body(response);

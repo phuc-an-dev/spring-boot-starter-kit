@@ -234,8 +234,8 @@ class UserRepositoryTest {
             userRepository.deleteAll();
             entityManager.flush();
             // Then
-            List<User> users = userRepository.findAll();
-            assertThat(users).isEmpty();
+            List<User> userList = userRepository.findAll();
+            assertThat(userList).isEmpty();
         }
     }
 
@@ -255,10 +255,10 @@ class UserRepositoryTest {
             entityManager.flush();
             entityManager.clear();
             // When
-            List<User> users = userRepository.findAll();
+            List<User> userList = userRepository.findAll();
             // Then
-            assertThat(users).hasSize(2);
-            assertThat(users)
+            assertThat(userList).hasSize(2);
+            assertThat(userList)
                     .extracting(User::getEmail)
                     .containsExactlyInAnyOrder(testUser.getEmail(), "user2@example.com");
         }
@@ -276,9 +276,9 @@ class UserRepositoryTest {
             entityManager.flush();
             entityManager.clear();
             // When
-            List<User> users = userRepository.findAll();
+            List<User> userList = userRepository.findAll();
             // Then
-            assertThat(users).allSatisfy(user -> {
+            assertThat(userList).allSatisfy(user -> {
                 assertThat(user.getRole()).isNotNull();
                 assertThat(user.getRole().getPermissions()).isNotEmpty();
             });
@@ -291,19 +291,19 @@ class UserRepositoryTest {
             userRepository.deleteAll();
             entityManager.flush();
             // When
-            List<User> users = userRepository.findAll();
+            List<User> userList = userRepository.findAll();
             // Then
-            assertThat(users).isEmpty();
+            assertThat(userList).isEmpty();
         }
 
         @Test
         @DisplayName("Should return single user")
         void givenSingleUser_whenFindAll_thenReturnOneUser() {
             // When
-            List<User> users = userRepository.findAll();
+            List<User> userList = userRepository.findAll();
             // Then
-            assertThat(users).hasSize(1);
-            assertThat(users.get(0).getEmail()).isEqualTo(testUser.getEmail());
+            assertThat(userList).hasSize(1);
+            assertThat(userList.get(0).getEmail()).isEqualTo(testUser.getEmail());
         }
     }
 

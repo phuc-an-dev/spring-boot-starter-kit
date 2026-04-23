@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="authentication-service"/>
+    <springProperty scope="context" name="appName" source="spring.application.name"
+                    defaultValue="authentication-service"/>
 
     <!-- JSON encoder for prod/staging — log aggregators (ELK, Loki) consume this -->
     <appender name="JSON_STDOUT" class="ch.qos.logback.core.ConsoleAppender">

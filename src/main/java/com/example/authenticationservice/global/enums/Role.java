@@ -17,5 +17,5 @@ public enum Role {
     MANAGER(Set.of(USER_CREATE, USER_READ, USER_UPDATE, USER_FILTER, ORGANIZATION_ADD_USER, ORGANIZATION_REMOVE_USER)),
     ADMIN(Set.of(Permission.values()));
 
-    Set<Permission> permissions;
+    Set<Permission> permissionSet;
 }

@@ -32,7 +32,10 @@ public enum ErrorCode {
     AUTHENTICATION_PERMISSION_DENIED(1005, "Permission denied", HttpStatus.FORBIDDEN),
     AUTHENTICATION_ACCOUNT_NOT_VERIFIED(1006, "Account is not verified", HttpStatus.FORBIDDEN),
     UNAUTHORIZED(1007, "Unauthorized", HttpStatus.UNAUTHORIZED),
-    MISSING_CLAIM(1008, "Essential claim is missing in token", HttpStatus.UNAUTHORIZED);
+    MISSING_CLAIM(1008, "Essential claim is missing in token", HttpStatus.UNAUTHORIZED),
+
+    // S3 errors
+    S3_OPERATION_ERROR(3001, "S3 operation failed", HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final int code;
     private final String message;

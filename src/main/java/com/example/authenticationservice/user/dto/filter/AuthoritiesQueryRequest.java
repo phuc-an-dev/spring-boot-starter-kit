@@ -18,17 +18,17 @@ public class AuthoritiesQueryRequest<T> extends BaseQueryRequest<T> {
 
     @Override
     public Specification<T> build() {
-        return Specification.allOf(buildCommonSpecifications());
+        return Specification.allOf(buildCommonSpecificationList());
     }
 
-    List<Specification<T>> buildCommonSpecifications() {
-        List<Specification<T>> specs = new ArrayList<>();
+    List<Specification<T>> buildCommonSpecificationList() {
+        List<Specification<T>> specificationList = new ArrayList<>();
         if (StringUtils.hasText(this.name)) {
-            specs.add(SpecificationUtils.likeIgnoreCase("name", this.name));
+            specificationList.add(SpecificationUtils.likeIgnoreCase("name", this.name));
         }
         if (StringUtils.hasText(this.description)) {
-            specs.add(SpecificationUtils.likeIgnoreCase("description", this.description));
+            specificationList.add(SpecificationUtils.likeIgnoreCase("description", this.description));
         }
-        return specs;
+        return specificationList;
     }
 }

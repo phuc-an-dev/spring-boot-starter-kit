@@ -24,32 +24,32 @@ public class UserQueryRequest extends BaseQueryRequest<User> {
     @Override
     public Specification<User> build() {
         return (root, cq, cb) -> {
-            List<Predicate> predicates = new ArrayList<>();
+            List<Predicate> predicateList = new ArrayList<>();
 
             if (StringUtils.hasText(this.organizationId)) {
-                predicates.add(cb.equal(root.get("organizationId"), this.organizationId));
+                predicateList.add(cb.equal(root.get("organizationId"), this.organizationId));
             }
 
             if (StringUtils.hasText(this.query)) {
                 String q = this.query.trim();
                 if (q.length() >= 2) {
-                    predicates.add(cb.like(cb.lower(root.get("email")), "%" + q.toLowerCase() + "%"));
+                    predicateList.add(cb.like(cb.lower(root.get("email")), "%" + q.toLowerCase() + "%"));
                 }
             }
 
             if (StringUtils.hasText(this.role)) {
                 Role parsedRole = parseRole(this.role);
                 if (parsedRole != null) {
-                    predicates.add(cb.equal(root.get("role"), parsedRole));
+                    predicateList.add(cb.equal(root.get("role"), parsedRole));
                 }
             }
 
             Instant from = getFromInstant();
             Instant to = getToInstant();
-            if (from != null) predicates.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
-            if (to != null) predicates.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
+            if (from != null) predicateList.add(cb.greaterThanOrEqualTo(root.get("createdAt"), from));
+            if (to != null) predicateList.add(cb.lessThanOrEqualTo(root.get("createdAt"), to));
 
-            return cb.and(predicates.toArray(new Predicate[0]));
+            return cb.and(predicateList.toArray(new Predicate[0]));
         };
     }
 
