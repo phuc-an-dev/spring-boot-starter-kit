@@ -1,4 +1,5 @@
 package com.example.authenticationservice.global.properties;
+
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
@@ -9,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,11 +19,10 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "app.s3")
 @Validated
 public class S3Properties {
-    @NotBlank
-    String bucketName;
-    @NotBlank
-    String envPrefix;     // local | dev | prod
-    String publicBaseUrl;            // optional – only needed for public-ACL files
-    @Min(1)
-    int presignedUrlExpiryMinutes;
+  @NotBlank String bucketName;
+  @NotBlank String envPrefix; // local | dev | prod
+  String publicBaseUrl; // optional – only needed for public-ACL files
+
+  @Min(1)
+  int presignedUrlExpiryMinutes;
 }

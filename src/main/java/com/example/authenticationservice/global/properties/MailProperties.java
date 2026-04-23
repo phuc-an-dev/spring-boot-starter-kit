@@ -1,4 +1,5 @@
 package com.example.authenticationservice.global.properties;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.AccessLevel;
@@ -9,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,12 +19,8 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "spring.mail")
 @Validated
 public class MailProperties {
-    @NotBlank
-    String host;
-    @Positive
-    int port;
-    @NotBlank
-    String username;
-    @NotBlank
-    String password;
+  @NotBlank String host;
+  @Positive int port;
+  @NotBlank String username;
+  @NotBlank String password;
 }
