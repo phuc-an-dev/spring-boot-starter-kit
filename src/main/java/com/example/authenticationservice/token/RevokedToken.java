@@ -1,5 +1,4 @@
 package com.example.authenticationservice.token;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -10,9 +9,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
-
 import java.time.Instant;
-
 @Entity
 @Table(name = "revoked_tokens")
 @Getter
@@ -23,10 +20,8 @@ import java.time.Instant;
 public class RevokedToken {
     @Id
     String jti;
-
     @Column(nullable = false)
     Instant revokedAt;
-
     @Column(nullable = false)
     Instant expiresAt;
 }

@@ -1,5 +1,4 @@
 package com.example.authenticationservice.global.config;
-
 import com.example.authenticationservice.global.properties.AppProperties;
 import com.example.authenticationservice.token.TokenRevocationService;
 import com.example.authenticationservice.token.TokenService;
@@ -13,9 +12,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.stereotype.Component;
-
 import javax.crypto.spec.SecretKeySpec;
-
 @Component
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -24,7 +21,6 @@ public class CustomJwtDecoder implements JwtDecoder {
     final TokenService tokenService;
     final TokenRevocationService tokenRevocationService;
     NimbusJwtDecoder jwtDecoder;
-
     @PostConstruct
     public void init() {
         byte[] key = appProperties.getJwtSecretKey().getBytes();
@@ -34,7 +30,6 @@ public class CustomJwtDecoder implements JwtDecoder {
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
     }
-
     @Override
     public Jwt decode(String token) throws JwtException {
         if (!tokenService.introspect(token)) {

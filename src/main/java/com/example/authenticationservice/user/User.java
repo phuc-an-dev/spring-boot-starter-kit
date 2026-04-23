@@ -1,12 +1,10 @@
 package com.example.authenticationservice.user;
-
 import com.example.authenticationservice.global.entity.BaseEntity;
 import com.example.authenticationservice.global.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.SQLRestriction;
 import lombok.experimental.FieldDefaults;
-
 @Getter
 @Setter
 @Builder

@@ -1,5 +1,4 @@
 package com.example.authenticationservice.auth;
-
 import com.example.authenticationservice.auth.dto.LoginRequest;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.auth.dto.LoginResponse;
@@ -19,7 +18,6 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
@@ -28,7 +26,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 @WebMvcTest(AuthController.class)
 @AutoConfigureMockMvc(addFilters = false)
 @DisplayName("AuthController Test")
@@ -41,11 +38,9 @@ public class AuthControllerTest {
     private AuthService authService;
     @MockitoBean
     private UserVerificationService userVerificationService;
-
     @Nested
     @DisplayName("POST /api/v1/auths/login")
     class LoginTests {
-
         @Test
         @DisplayName("Should return 200 and LoginResponse when credentials are valid")
         void givenValidCredential_whenLogin_thenReturn200AndResponse() throws Exception {
@@ -65,7 +60,6 @@ public class AuthControllerTest {
                     .andExpect(jsonPath("$.data.token").exists());
             then(authService).should().login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when email is blank")
         void givenRequestWithBlankEmail_whenLogin_thenReturn400() throws Exception {
@@ -82,7 +76,6 @@ public class AuthControllerTest {
                     .andExpect(jsonPath("$.success").value(false));
             then(authService).should(never()).login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when email is null")
         void givenRequestWithNullEmail_whenLogin_thenReturn400() throws Exception {
@@ -96,7 +89,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when email format is invalid")
         void givenInvalidEmail_whenLogin_thenReturn400() throws Exception {
@@ -110,7 +102,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when password is blank")
         void givenRequestWithBlankPassword_whenLogin_thenReturn400() throws Exception {
@@ -124,7 +115,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when password is null")
         void givenRequestWithNullPassword_whenLogin_thenReturn400() throws Exception {
@@ -138,7 +128,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when request body is empty")
         void givenRequestWithEmptyBody_whenLogin_thenReturn400() throws Exception {
@@ -150,7 +139,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).login(any(LoginRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when Content-Type is missing")
         void shouldReturn400WhenContentTypeIsMissing() throws Exception {
@@ -164,11 +152,9 @@ public class AuthControllerTest {
             then(authService).should(never()).login(any(LoginRequest.class));
         }
     }
-
     @Nested
     @DisplayName("POST /api/v1/auths/register")
     class RegisterTests {
-
         @Test
         @DisplayName("Should return 200 and UserResponse when registration is successful")
         void givenValidRequest_whenRegister_thenReturn200AndResponse() throws Exception {
@@ -189,7 +175,6 @@ public class AuthControllerTest {
                     .andExpect(jsonPath("$.data.role").exists());
             then(authService).should().register(any(UserRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when email is blank")
         void givenRequestWithBlankEmail_thenRegister_thenReturn400() throws Exception {
@@ -203,7 +188,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).register(any(UserRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when email is null")
         void shouldReturn400WhenEmailIsNull() throws Exception {
@@ -217,7 +201,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).register(any(UserRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when email format is invalid")
         void shouldReturn400WhenEmailFormatIsInvalid() throws Exception {
@@ -231,7 +214,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).register(any(UserRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when password is blank")
         void shouldReturn400WhenPasswordIsBlank() throws Exception {
@@ -245,7 +227,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).register(any(UserRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when password is null")
         void shouldReturn400WhenPasswordIsNull() throws Exception {
@@ -259,7 +240,6 @@ public class AuthControllerTest {
                     .andExpect(status().isBadRequest());
             then(authService).should(never()).register(any(UserRequest.class));
         }
-
         @Test
         @DisplayName("Should return 400 when request body is empty")
         void shouldReturn400WhenRequestBodyIsEmpty() throws Exception {

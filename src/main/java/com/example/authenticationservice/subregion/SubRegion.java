@@ -1,12 +1,10 @@
 package com.example.authenticationservice.subregion;
-
 import com.example.authenticationservice.global.entity.BaseEntity;
 import com.example.authenticationservice.region.Region;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.SQLRestriction;
-
 @Getter
 @Setter
 @Builder

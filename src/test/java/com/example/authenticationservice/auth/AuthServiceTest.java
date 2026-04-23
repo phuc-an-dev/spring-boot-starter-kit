@@ -1,5 +1,4 @@
 package com.example.authenticationservice.auth;
-
 import com.example.authenticationservice.auth.dto.LoginRequest;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.auth.dto.LoginResponse;
@@ -29,15 +28,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.BDDMockito.*;
-
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AuthService Tests")
 public class AuthServiceTest {
@@ -57,14 +53,12 @@ public class AuthServiceTest {
     private TokenRevocationService tokenRevocationService;
     @InjectMocks
     private AuthService authService;
-
     @Nested
     @DisplayName("Register Method")
     class RegisterTests {
         UserRequest request;
         User mappedUser;
         User savedUser;
-
         @BeforeEach
         void setUp() {
             request = UserRequestTestBuilder.aValidUserRequest().build();
@@ -72,7 +66,6 @@ public class AuthServiceTest {
             savedUser = UserTestBuilder.aUser().withId().withUserRole().withEncodedPassword().build();
             given(userMapper.toUser(request)).willReturn(mappedUser);
         }
-
         @Test
         @DisplayName("Shơuld register successfully when valid request")
         void givenValidUserRequest_whenRegister_thenReturnUserResponse() {
@@ -96,7 +89,6 @@ public class AuthServiceTest {
             then(userVerificationService).should().sendVerifiedCode(savedUser.getEmail());
             then(userMapper).should().toUserResponse(savedUser);
         }
-
         @Test
         @DisplayName("Should throw ApplicationValidationException when register with email already exists")
         void givenExistingEmail_whenRegister_thenThrowApplicationValidationException() {
@@ -113,17 +105,14 @@ public class AuthServiceTest {
             then(userMapper).should(never()).toUserResponse(any());
         }
     }
-
     @Nested
     @DisplayName("Login Tests")
     class LoginTests {
         LoginRequest request;
-
         @BeforeEach
         void setUp() {
             request = LoginRequestTestBuilder.aValidLoginRequest().build();
         }
-
         @Test
         @DisplayName("Should login successfully when valid login request")
         void givenValidLoginRequest_whenLogin_thenReturnLoginResponse() {
@@ -145,7 +134,6 @@ public class AuthServiceTest {
             then(tokenService).should().generateRefreshToken(user);
             then(cookieService).should().addAuthenticationCookie(TestConstants.ACCESS_TOKEN, TestConstants.REFRESH_TOKEN);
         }
-
         @Test
         @DisplayName("Should throw ApplicationException with AUTHENTICATION_PASSWORD_NOT_MATCHED when login with non existent email")
         void givenNonExistentEmail_whenLogin_thenThrowEntityNotFoundException() {
@@ -158,7 +146,6 @@ public class AuthServiceTest {
                     .isEqualTo(ErrorCode.AUTHENTICATION_PASSWORD_NOT_MATCHED);
             then(passwordEncoder).should(never()).matches(anyString(), anyString());
         }
-
         @Test
         @DisplayName("Should throw ApplicationException when login with unverified email")
         void givenUnverifiedUser_whenLogin_thenThrowApplicationException() {
@@ -174,7 +161,6 @@ public class AuthServiceTest {
             then(userVerificationService).should().sendVerifiedCode(user.getEmail());
             then(passwordEncoder).should(never()).matches(anyString(), anyString());
         }
-
         @Test
         @DisplayName("Should throw ApplicationException when login with incorrect password")
         void givenIncorrectPassword_whenLogin_thenThrowApplicationException() {

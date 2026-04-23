@@ -1,9 +1,7 @@
 package com.example.authenticationservice.region.dto;
-
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-
 @Data
 @Builder
 @NoArgsConstructor

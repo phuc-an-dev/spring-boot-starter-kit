@@ -1,5 +1,4 @@
 package com.example.authenticationservice.user.dto.filter;
-
 import com.example.authenticationservice.global.enums.TimezoneId;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -11,12 +10,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
-
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -40,21 +37,16 @@ public abstract class BaseQueryRequest<T> {
     TimezoneId timezone = TimezoneId.UTC;
     String organizationId = "";
     String employeeId = "";
-
     public abstract Specification<T> build();
-
     public Pageable getPageable() {
         return PageRequest.of(this.getPage(), this.getPageSize(), this.getSortObject());
     }
-
     public Instant getFromInstant() {
         return toUtcInstant(this.fromTime);
     }
-
     public Instant getToInstant() {
         return toUtcInstant(this.toTime);
     }
-
     private Instant toUtcInstant(String dateTimeStr) {
         if (!StringUtils.hasText(dateTimeStr)) return null;
         try {
@@ -66,7 +58,6 @@ public abstract class BaseQueryRequest<T> {
             return null;
         }
     }
-
     int getPage() {
         try {
             return Integer.parseInt(this.page);
@@ -74,7 +65,6 @@ public abstract class BaseQueryRequest<T> {
             return 0;
         }
     }
-
     int getPageSize() {
         try {
             return Integer.parseInt(this.pageSize);
@@ -82,7 +72,6 @@ public abstract class BaseQueryRequest<T> {
             return 10;
         }
     }
-
     public Sort getSortObject() {
         if (!StringUtils.hasText(this.sort)) {
             return Sort.unsorted();
@@ -91,7 +80,6 @@ public abstract class BaseQueryRequest<T> {
                 ? Sort.by(Sort.Order.asc(this.sort))
                 : Sort.by(Sort.Order.desc(this.sort));
     }
-
     public boolean isDeleted() {
         return "true".equalsIgnoreCase(this.isDeleted) || "1".equals(this.isDeleted);
     }

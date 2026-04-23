@@ -1,5 +1,4 @@
 package com.example.authenticationservice.global.constant;
-
 public interface SecurityPermissions {
     String USER_CREATE = "user:create";
     String USER_READ = "user:read";

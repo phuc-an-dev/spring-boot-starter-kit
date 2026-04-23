@@ -1,5 +1,4 @@
 package com.example.authenticationservice.verification;
-
 import com.example.authenticationservice.verification.dto.ConfirmVerifiedCodeRequest;
 import com.example.authenticationservice.user.User;
 import com.example.authenticationservice.global.enums.ErrorCode;
@@ -10,11 +9,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
-
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -24,7 +21,6 @@ public class UserVerificationService {
     UserVerificationRepository userVerificationRepository;
     UserRepository userRepository;
     MailService mailService;
-
     public void resendVerificationCode(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found with this email: " + email));
         if (user.getIsVerified()) {
@@ -32,7 +28,6 @@ public class UserVerificationService {
         }
         this.sendVerifiedCode(email);
     }
-
     public void sendVerifiedCode(String email) {
         UserVerification userVerification = userVerificationRepository.findById(email)
                 .orElseGet(() -> UserVerification.builder().email(email).build());
@@ -44,11 +39,9 @@ public class UserVerificationService {
         userVerificationRepository.save(userVerification);
         mailService.sendVerifyCode(email, code);
     }
-
     public String generateVerificationCode() {
         return String.valueOf(100000 + SECURE_RANDOM.nextInt(900000));
     }
-
     public void confirmVerifiedCode(ConfirmVerifiedCodeRequest confirmVerifiedCodeRequest) {
         String email = confirmVerifiedCodeRequest.getEmail();
         User user = userRepository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("User not found with this email: " + email));

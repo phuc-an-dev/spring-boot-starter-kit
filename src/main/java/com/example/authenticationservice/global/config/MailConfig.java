@@ -1,19 +1,15 @@
 package com.example.authenticationservice.global.config;
-
 import com.example.authenticationservice.global.properties.MailProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
-
 import java.util.Properties;
-
 @Configuration
 @RequiredArgsConstructor
 public class MailConfig {
     private final MailProperties mailProperties;
-
     @Bean
     public JavaMailSender javaMailSender() {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();

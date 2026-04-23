@@ -1,12 +1,9 @@
 package com.example.authenticationservice.global.enums;
-
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-
 @Getter
 @RequiredArgsConstructor
 public enum TimezoneId {
-
     // Asia
     ASIA_HO_CHI_MINH("Asia/Ho_Chi_Minh"),
     ASIA_BANGKOK("Asia/Bangkok"),
@@ -25,7 +22,6 @@ public enum TimezoneId {
     ASIA_DUBAI("Asia/Dubai"),
     ASIA_RIYADH("Asia/Riyadh"),
     ASIA_JERUSALEM("Asia/Jerusalem"),
-
     // Europe
     EUROPE_LONDON("Europe/London"),
     EUROPE_PARIS("Europe/Paris"),
@@ -36,7 +32,6 @@ public enum TimezoneId {
     EUROPE_STOCKHOLM("Europe/Stockholm"),
     EUROPE_MOSCOW("Europe/Moscow"),
     EUROPE_ISTANBUL("Europe/Istanbul"),
-
     // Americas
     AMERICA_NEW_YORK("America/New_York"),
     AMERICA_CHICAGO("America/Chicago"),
@@ -50,7 +45,6 @@ public enum TimezoneId {
     AMERICA_BOGOTA("America/Bogota"),
     AMERICA_LIMA("America/Lima"),
     AMERICA_BUENOS_AIRES("America/Argentina/Buenos_Aires"),
-
     // Pacific & Oceania
     PACIFIC_HONOLULU("Pacific/Honolulu"),
     PACIFIC_AUCKLAND("Pacific/Auckland"),
@@ -58,18 +52,14 @@ public enum TimezoneId {
     AUSTRALIA_SYDNEY("Australia/Sydney"),
     AUSTRALIA_MELBOURNE("Australia/Melbourne"),
     AUSTRALIA_PERTH("Australia/Perth"),
-
     // Africa
     AFRICA_CAIRO("Africa/Cairo"),
     AFRICA_JOHANNESBURG("Africa/Johannesburg"),
     AFRICA_NAIROBI("Africa/Nairobi"),
     AFRICA_LAGOS("Africa/Lagos"),
-
     // UTC
     UTC("UTC");
-
     private final String ianaId;
-
     @Override
     public String toString() {
         return ianaId;

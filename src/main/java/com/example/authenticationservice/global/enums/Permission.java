@@ -1,11 +1,9 @@
 package com.example.authenticationservice.global.enums;
-
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-
 @Getter
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,7 +26,6 @@ public enum Permission {
     SUB_REGION_UPDATE("sub_region:update", "Update sub-region information"),
     SUB_REGION_DELETE("sub_region:delete", "Delete sub-region"),
     SUB_REGION_FILTER("sub_region:filter", "Filter and search sub-regions");
-
     String permission;
     String description;
 }

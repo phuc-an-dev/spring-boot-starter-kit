@@ -1,5 +1,4 @@
 package com.example.authenticationservice.global.config;
-
 import com.example.authenticationservice.global.properties.AppProperties;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,10 +17,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
 import java.util.Arrays;
 import java.util.List;
-
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -38,7 +35,6 @@ public class SecurityConfig {
     };
     CustomJwtDecoder jwtDecoder;
     AppProperties appProperties;
-
     @Bean
     public SecurityFilterChain configure(HttpSecurity http, CookieBearerTokenResolver tokenResolver) throws Exception {
         http
@@ -60,7 +56,6 @@ public class SecurityConfig {
                 );
         return http.build();
     }
-
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
@@ -74,7 +69,6 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", config);
         return source;
     }
-
     @Bean
     JwtAuthenticationConverter jwtAuthenticationConverter() {
         JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
@@ -83,7 +77,6 @@ public class SecurityConfig {
         jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(jwtGrantedAuthoritiesConverter);
         return jwtAuthenticationConverter;
     }
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

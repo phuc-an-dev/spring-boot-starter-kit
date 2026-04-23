@@ -1,5 +1,4 @@
 package com.example.authenticationservice.global.seeder;
-
 import com.example.authenticationservice.global.enums.Role;
 import com.example.authenticationservice.global.properties.AdminProperties;
 import com.example.authenticationservice.global.properties.SeederProperties;
@@ -14,7 +13,6 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-
 @Component
 @Profile("dev")
 @RequiredArgsConstructor
@@ -25,7 +23,6 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
     SeederProperties seederProperties;
     UserRepository userRepository;
     PasswordEncoder passwordEncoder;
-
     @Override
     public void run(ApplicationArguments args) {
         seedAdminUser();
@@ -33,7 +30,6 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
         seedRegularUser();
         log.info("Development users seeding completed");
     }
-
     private void seedAdminUser() {
         String email = adminProperties.getEmail();
         if (userRepository.existsByEmail(email)) {
@@ -50,7 +46,6 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
         userRepository.save(adminUser);
         log.info("Admin user seeded: {}", email);
     }
-
     private void seedManagerUser() {
         String email = "manager@gmail.com";
         if (userRepository.existsByEmail(email)) {
@@ -67,7 +62,6 @@ public class DevelopmentUserSeeder implements ApplicationRunner {
         userRepository.save(managerUser);
         log.info("Manager user seeded: {}", email);
     }
-
     private void seedRegularUser() {
         String email = "user@gmail.com";
         if (userRepository.existsByEmail(email)) {

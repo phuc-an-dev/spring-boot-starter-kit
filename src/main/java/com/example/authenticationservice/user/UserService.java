@@ -1,5 +1,4 @@
 package com.example.authenticationservice.user;
-
 import com.example.authenticationservice.global.response.PageResponse;
 import com.example.authenticationservice.user.dto.UserRequest;
 import com.example.authenticationservice.user.dto.UserResponse;
@@ -19,7 +18,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -28,7 +26,6 @@ public class UserService {
     UserMapper userMapper;
     PasswordEncoder passwordEncoder;
     UserVerificationService userVerificationService;
-
     @PreAuthorize("hasAuthority('user:create')")
     public UserResponse create(UserRequest userRequest) {
         User user = userMapper.toUser(userRequest);
@@ -41,7 +38,6 @@ public class UserService {
         }
         return userMapper.toUserResponse(user);
     }
-
     @PreAuthorize("hasAuthority('user:self:read')")
     public UserResponse getMyInfo() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -50,7 +46,6 @@ public class UserService {
         userResponse.setPermissionSet(user.getRole().getPermissions());
         return userResponse;
     }
-
     @PreAuthorize("hasAuthority('user:delete')")
     public void deleteUser(String id) {
         User user = userRepository.findById(id)
@@ -58,7 +53,6 @@ public class UserService {
         user.setIsDeleted(true);
         userRepository.save(user);
     }
-
     @PreAuthorize("hasAuthority('user:filter')")
     public PageResponse<UserResponse> getAllUsers(UserQueryRequest request, String callerOrgId, Role callerRole) {
         if (callerRole == Role.MANAGER) {
@@ -69,13 +63,11 @@ public class UserService {
                 .map(userMapper::toUserResponse);
         return new PageResponse<>(page);
     }
-
     @PreAuthorize("hasAuthority('user:read')")
     public UserResponse getUser(String id) {
         User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("User not found"));
         return userMapper.toUserResponse(user);
     }
-
     @PreAuthorize("hasAuthority('user:employee:create')")
     public UserResponse createEmployee(EmployeeRequest request, String organizationId) {
         User user = User.builder()
@@ -93,7 +85,6 @@ public class UserService {
         userVerificationService.sendVerifiedCode(user.getEmail());
         return userMapper.toUserResponse(user);
     }
-
     @PreAuthorize("hasAuthority('user:employee:delete')")
     public void deleteEmployee(String id, String organizationId) {
         User user = userRepository.findById(id)
@@ -102,7 +93,6 @@ public class UserService {
         user.setIsDeleted(true);
         userRepository.save(user);
     }
-
     @PreAuthorize("hasAuthority('user:employee:update')")
     public UserResponse updateEmployee(String id, UpdateEmployeeRequest request, String organizationId) {
         User user = userRepository.findById(id)
@@ -112,7 +102,6 @@ public class UserService {
         user = userRepository.save(user);
         return userMapper.toUserResponse(user);
     }
-
     @PreAuthorize("hasAuthority('user:employee:verify:resend')")
     public void resendVerificationForEmployee(String id, String organizationId) {
         User user = userRepository.findById(id)

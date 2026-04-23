@@ -1,5 +1,4 @@
 package com.example.authenticationservice.region;
-
 import com.example.authenticationservice.global.entity.BaseEntity;
 import com.example.authenticationservice.subregion.SubRegion;
 import jakarta.persistence.*;
@@ -7,7 +6,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.SQLRestriction;
 import java.util.List;
-
 @Getter
 @Setter
 @Builder

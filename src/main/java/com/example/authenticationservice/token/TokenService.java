@@ -1,5 +1,4 @@
 package com.example.authenticationservice.token;
-
 import com.example.authenticationservice.user.User;
 import com.example.authenticationservice.global.enums.ErrorCode;
 import com.example.authenticationservice.global.exception.ApplicationException;
@@ -17,29 +16,24 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.text.ParseException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.StringJoiner;
 import java.util.UUID;
-
 @Service
 @Slf4j
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TokenService {
     AppProperties appProperties;
-
     public String generateAccessToken(User user) {
         return generateToken(user, appProperties.getAccessTokenExpiresIn());
     }
-
     public String generateRefreshToken(User user) {
         return generateToken(user, appProperties.getRefreshTokenExpiresIn());
     }
-
     public String generateToken(User user, long expiryInSeconds) {
         Instant now = Instant.now();
         JWTClaimsSet jwtClaimsSet = new JWTClaimsSet.Builder()
@@ -61,7 +55,6 @@ public class TokenService {
         }
         return signedJWT.serialize();
     }
-
     public String buildScope(User user) {
         StringJoiner stringJoiner = new StringJoiner(" ");
         if (user.getRole() == null) {
@@ -71,7 +64,6 @@ public class TokenService {
         user.getRole().getPermissions().forEach(permission -> stringJoiner.add(permission.getPermission()));
         return stringJoiner.toString();
     }
-
     public JWTClaimsSet getClaims(String token) {
         try {
             return SignedJWT.parse(token).getJWTClaimsSet();
@@ -80,7 +72,6 @@ public class TokenService {
             return null;
         }
     }
-
     public boolean introspect(String token) {
         try {
             SignedJWT jwt = SignedJWT.parse(token);

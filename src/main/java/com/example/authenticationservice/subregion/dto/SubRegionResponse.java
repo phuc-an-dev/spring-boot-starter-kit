@@ -1,11 +1,8 @@
 package com.example.authenticationservice.subregion.dto;
-
 import com.example.authenticationservice.region.dto.RegionResponse;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-
 import java.time.Instant;
-
 @Data
 @Builder
 @NoArgsConstructor

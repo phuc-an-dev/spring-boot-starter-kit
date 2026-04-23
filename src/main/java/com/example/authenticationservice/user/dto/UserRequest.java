@@ -1,5 +1,4 @@
 package com.example.authenticationservice.user.dto;
-
 import com.example.authenticationservice.global.constant.ApplicationRegex;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -10,7 +9,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
-
 @Data
 @Builder
 @NoArgsConstructor

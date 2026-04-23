@@ -1,5 +1,4 @@
 package com.example.authenticationservice.auth;
-
 import com.example.authenticationservice.auth.dto.LoginRequest;
 import com.example.authenticationservice.auth.dto.LoginResponse;
 import com.example.authenticationservice.user.dto.UserRequest;
@@ -25,9 +24,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.Date;
-
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -40,7 +37,6 @@ public class AuthService {
     TokenService tokenService;
     CookieService cookieService;
     TokenRevocationService tokenRevocationService;
-
     public UserResponse register(UserRequest userRequest) {
         User user = userMapper.toUser(userRequest);
         user.setPassword(passwordEncoder.encode(userRequest.getPassword()));
@@ -55,7 +51,6 @@ public class AuthService {
         userVerificationService.sendVerifiedCode(user.getEmail());
         return userMapper.toUserResponse(user);
     }
-
     public LoginResponse login(LoginRequest loginRequest) {
         String email = loginRequest.getEmail();
         User user = userRepository.findByEmail(email)
@@ -72,14 +67,12 @@ public class AuthService {
         cookieService.addAuthenticationCookie(accessToken, refreshToken);
         return LoginResponse.builder().token(accessToken).authenticated(true).build();
     }
-
     @Transactional
     public void logout() {
         revokeTokenIfPresent(cookieService.getCookie(CookieService.ACCESS_TOKEN));
         revokeTokenIfPresent(cookieService.getCookie(CookieService.REFRESH_TOKEN));
         cookieService.removeAuthenticationCookie();
     }
-
     @Transactional
     public LoginResponse refreshToken() {
         String refreshToken = cookieService.getCookie(CookieService.REFRESH_TOKEN);
@@ -104,7 +97,6 @@ public class AuthService {
         cookieService.addAuthenticationCookie(newAccessToken, newRefreshToken);
         return LoginResponse.builder().token(newAccessToken).authenticated(true).build();
     }
-
     private void revokeTokenIfPresent(String token) {
         if (token == null) return;
         JWTClaimsSet claims = tokenService.getClaims(token);

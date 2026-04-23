@@ -1,5 +1,4 @@
 package com.example.authenticationservice.user;
-
 import com.example.authenticationservice.global.config.UserContext;
 import com.example.authenticationservice.global.config.UserContextResolver;
 import com.example.authenticationservice.global.enums.Role;
@@ -22,31 +21,24 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
 import java.util.Collections;
 import java.util.List;
-
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 @WebMvcTest(UserController.class)
 @AutoConfigureMockMvc(addFilters = false) // Tạm thời tắt filter để tập trung test logic Controller & Resolver
 @DisplayName("UserController Tests")
 class UserControllerTest {
-
     @Autowired
     private MockMvc mockMvc;
-
     @MockBean
     private UserService userService;
-
     @Autowired
     private ObjectMapper objectMapper;
-
     // Giả lập ArgumentResolver để inject UserContext vào Controller
     @org.springframework.boot.test.context.TestConfiguration
     static class TestConfig implements WebMvcConfigurer {
@@ -57,7 +49,6 @@ class UserControllerTest {
                 public boolean supportsParameter(org.springframework.core.MethodParameter parameter) {
                     return parameter.getParameterType().equals(UserContext.class);
                 }
-
                 @Override
                 public Object resolveArgument(org.springframework.core.MethodParameter parameter,
                                               org.springframework.web.method.support.ModelAndViewContainer mavContainer,
@@ -72,7 +63,6 @@ class UserControllerTest {
             });
         }
     }
-
     @Test
     @DisplayName("GET /api/v1/users - Should return list of users")
     void getAllUsers_ShouldReturnPage() throws Exception {
@@ -83,24 +73,19 @@ class UserControllerTest {
         PageResponse<UserResponse> pageResponse = new PageResponse<>(
                 new org.springframework.data.domain.PageImpl<>(List.of(response))
         );
-
         given(userService.getAllUsers(any(UserQueryRequest.class), anyString(), any(Role.class)))
                 .willReturn(pageResponse);
-
         mockMvc.perform(get("/api/v1/users"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.data[0].id").value(TestConstants.USER_ID));
     }
-
     @Test
     @DisplayName("POST /api/v1/users/employees - Should create employee")
     void createEmployee_ShouldReturnSuccess() throws Exception {
         EmployeeRequest request = new EmployeeRequest(TestConstants.VALID_EMAIL);
         UserResponse response = UserResponse.builder().id("new-id").email(TestConstants.VALID_EMAIL).build();
-
         given(userService.createEmployee(any(EmployeeRequest.class), anyString()))
                 .willReturn(response);
-
         mockMvc.perform(post("/api/v1/users/employees")
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -109,7 +94,6 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.message").value("Employee created successfully"))
                 .andExpect(jsonPath("$.data.id").value("new-id"));
     }
-
     @Test
     @DisplayName("DELETE /api/v1/users/employees/{id} - Should delete employee")
     void deleteEmployee_ShouldReturnSuccess() throws Exception {

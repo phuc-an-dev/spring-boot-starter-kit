@@ -1,5 +1,4 @@
 package com.example.authenticationservice.global.properties;
-
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
@@ -10,7 +9,6 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

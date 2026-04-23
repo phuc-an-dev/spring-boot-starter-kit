@@ -1,5 +1,4 @@
 package com.example.authenticationservice.region;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -9,11 +8,8 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.test.context.ActiveProfiles;
-
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
-
 @DataJpaTest
 @EnableJpaAuditing
 @ActiveProfiles("test")
@@ -24,7 +20,6 @@ class RegionRepositoryTest {
     @Autowired
     private RegionRepository regionRepository;
     private Region testRegion;
-
     @BeforeEach
     void setUp() {
         regionRepository.deleteAll();
@@ -34,7 +29,6 @@ class RegionRepositoryTest {
         entityManager.persistAndFlush(testRegion);
         entityManager.clear();
     }
-
     @Nested
     @DisplayName("findById() Tests")
     class FindByIdTests {
@@ -45,7 +39,6 @@ class RegionRepositoryTest {
             assertThat(result).isPresent();
             assertThat(result.get().getName()).isEqualTo(testRegion.getName());
         }
-
         @Test
         @DisplayName("Should return empty when ID does not exist")
         void givenNonExistentId_whenFindById_thenReturnEmpty() {
@@ -53,7 +46,6 @@ class RegionRepositoryTest {
             assertThat(result).isEmpty();
         }
     }
-
     @Nested
     @DisplayName("Soft Delete Tests")
     class SoftDeleteTests {
@@ -64,7 +56,6 @@ class RegionRepositoryTest {
             regionRepository.save(testRegion);
             entityManager.flush();
             entityManager.clear();
-
             Optional<Region> result = regionRepository.findById(testRegion.getId());
             assertThat(result).isEmpty();
         }

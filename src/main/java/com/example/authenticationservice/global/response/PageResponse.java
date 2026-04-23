@@ -1,14 +1,11 @@
 package com.example.authenticationservice.global.response;
-
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 @Data
 @Builder
 @NoArgsConstructor
@@ -23,11 +20,9 @@ public class PageResponse<T> {
     boolean isFirst;
     boolean isLast;
     List<T> contentList;
-
     public PageResponse(Page<T> pageData) {
         this(pageData, pageData.getContent());
     }
-
     public PageResponse(Page<?> pageData, List<T> contentList) {
         Pageable pageable = pageData.getPageable();
         this.page = pageable.getPageNumber();
@@ -39,7 +34,6 @@ public class PageResponse<T> {
         this.isLast = pageData.isLast();
         this.contentList = contentList;
     }
-
     public static <T, R> PageResponse<R> from(Page<T> pageData, Function<? super T, ? extends R> mapper) {
         List<R> mappedData = pageData.getContent().stream().map(mapper).collect(Collectors.toList());
         return new PageResponse<>(pageData, mappedData);

@@ -1,5 +1,4 @@
 package com.example.authenticationservice.global.config;
-
 import com.example.authenticationservice.token.CookieService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.AccessLevel;
@@ -8,13 +7,11 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-
 @Component
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CookieBearerTokenResolver implements BearerTokenResolver {
     CookieService cookieService;
-
     @Override
     public String resolve(HttpServletRequest request) {
         String token = cookieService.getCookie(CookieService.ACCESS_TOKEN);
